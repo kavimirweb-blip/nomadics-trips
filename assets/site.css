@@ -598,3 +598,4 @@ footer a:hover{color:var(--sun)}
  .co-steps span{font-size:12.5px}
 }
 .tlay .book{top:150px}
+.thd>div,.thd>label{min-width:0}
