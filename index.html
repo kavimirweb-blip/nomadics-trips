@@ -23,7 +23,7 @@
  --r:22px;--ease:cubic-bezier(.2,.7,.1,1);--sh:0 24px 60px -24px rgba(6,18,42,.35)
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{font:500 16px/1.6 var(--sans);color:var(--ink);background:var(--snow);overflow-x:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -367,7 +367,8 @@ footer a:hover{color:var(--sun)}
 @media (max-width:760px){
  .wrap{width:calc(100% - 36px)}
  .hdr .cta .btn{display:none}
- .hero{min-height:700px}
+ .hero{height:auto;min-height:100svh}
+ .hero .copy{position:relative;padding:118px 0 96px}
  .hero h1{font-size:clamp(46px,13vw,64px)}
  .hero .sub p{font-size:15.5px}
  .find{grid-template-columns:1fr 1fr;border-radius:20px}
@@ -377,9 +378,10 @@ footer a:hover{color:var(--sun)}
  .scrollcue{display:none}
  .board,.trips,.tribe,.route,.why,.rev,.groups,.faq{padding:80px 0}
  .fb{padding:12px;border-radius:18px}
- .fb .row{grid-template-columns:62px minmax(0,1fr) 72px;gap:10px;padding:12px 4px}
+ .fb .row{grid-template-columns:84px minmax(0,1fr) 70px;gap:8px;padding:12px 2px}
+ .flap{gap:2px}
  .fb .row>:nth-child(4){display:none}
- .flap i{font-size:12px}
+ .flap i{font-size:12px;width:1.25em}
  .st{font-size:10px;padding:6px 6px;letter-spacing:.06em}
  .thd{grid-template-columns:1fr}
  .srch{min-width:0}
@@ -563,7 +565,7 @@ footer a:hover{color:var(--sun)}
   <div><a href="#top" class="logo"><span class="mark"><b>N</b><i>t</i></span><span class="w">Nomadics<small>GROUP TRAVEL</small></span></a><p style="margin-top:18px;max-width:320px;color:#9fb6d6">More than trips, we create stories. Curated India getaways for people who'd rather go than wait.</p></div>
   <div><h4>Trips</h4><ul id="fTrips"></ul></div>
   <div><h4>Talk to us</h4><ul><li><a href="tel:+919211480610">+91 92114 80610</a></li><li><a href="tel:+918750145038">+91 87501 45038</a></li><li><a href="mailto:nomadicstrips@gmail.com">nomadicstrips@gmail.com</a></li></ul></div>
-  <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/nomadicstrips/" target="_blank" rel="noopener">Instagram · @nomadicstrips</a></li><li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook · Nomadics Trips</a></li></ul></div>
+  <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/nomadicstrips/" target="_blank" rel="noopener">Instagram · @nomadicstrips</a></li><li>Facebook · Nomadics Trips</li></ul></div>
  </div>
  <div class="giant" aria-hidden="true">NOMADIC<span>S</span></div>
  <div class="legal"><span>© 2026 Nomadics Trips · New Delhi</span><span>Website design preview by Kavimir</span></div>
@@ -658,7 +660,7 @@ const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 function flapHTML(txt,len,cls=''){const s=txt.toUpperCase().padEnd(len,' ').slice(0,len);return `<span class="flap ${cls}" data-t="${s}">${[...s].map(c=>`<i>${c===' '?'&nbsp;':c}</i>`).join('')}</span>`}
 function flipTo(el,txt){const len=el.children.length,s=txt.toUpperCase().padEnd(len,' ').slice(0,len);[...el.children].forEach((c,i)=>{const target=s[i];let n=still?0:4+Math.floor(Math.random()*7)+i%4;const tick=()=>{if(n--<=0){c.innerHTML=target===' '?'&nbsp;':target;return}c.textContent=CH[Math.floor(Math.random()*CH.length)];c.classList.remove('f');void c.offsetWidth;c.classList.add('f');setTimeout(tick,55)};setTimeout(tick,i*22)})}
 const fb=$('#fb');let rows=[];
-function boardRows(){const mob=innerWidth<760;const L=mob?11:17;
+function boardRows(){const mob=innerWidth<760;const L=mob?9:17;
  fb.querySelectorAll('.row:not(.h)').forEach(r=>r.remove());rows=[];
  DEP.slice(0,mob?5:6).forEach(([id,wk,seats],k)=>{const t=T(id);const r=document.createElement('div');r.className='row';r.setAttribute('role','row');r.dataset.open=id;r.tabIndex=0;
   r.innerHTML=`${flapHTML(fmt(FR[wk]).replace(' ',''),mob?5:6,'y')}${flapHTML(t.short,L)}<span style="color:#a9bdd9;font-weight:700;font-size:14px">${t.from}</span><span style="font-weight:800">${t.d}</span><span class="st ${seats<6?'low':'ok'}">${seats<6?seats+' left':'Open'}</span><span class="go">Hold seat →</span>`;
