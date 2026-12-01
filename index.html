@@ -1,489 +1,55 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nomadics Trips · Group trips from Delhi to the mountains</title>
 <meta name="description" content="Weekend group trips from Delhi and Chandigarh: Manali, Jibhi, Kasol, Chopta, Triund, Chakrata, Udaipur and Zanskar. Come as strangers, leave with stories.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* BRIEF
-   Business: Nomadics Trips, Delhi. Group trips (20–30 strangers) to Himachal, Uttarakhand, Rajasthan and Ladakh. From ₹4,999, book with ₹1,000. Audience: 20–30 yr olds, students, office crowd, girls travelling solo.
-   Personality: free-spirited, trustworthy, cinematic.
-   One idea: the Friday-night departure. Every trip starts at a bus stand at night and ends with a new gang; the site is a departure board, a road and a boarding pass.
-   Direction: cinematic photo (Black Tomato / andBeyond scale) bent to their brand blue + sun yellow, with the trip-finder clarity of WanderOn / Thrillophilia.
-   Signature: split-flap departure board flipping Friday departures; booking ends in a boarding pass.
-*/
-:root{
- --night:#06122A;--night2:#0B1D3F;--blue:#1A8AD6;--blue2:#0E6FB8;--sun:#FFC72C;--sun2:#FFB000;
- --snow:#F4F7FB;--paper:#FFFFFF;--ink:#0A1628;--mute:#5B6B82;--line:#DCE4EE;--lineD:rgba(255,255,255,.14);
- --disp:'Bricolage Grotesque',system-ui,sans-serif;--sans:'Manrope',system-ui,sans-serif;--ser:'Instrument Serif',Georgia,serif;
- --r:22px;--ease:cubic-bezier(.2,.7,.1,1);--sh:0 24px 60px -24px rgba(6,18,42,.35)
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{font:500 16px/1.6 var(--sans);color:var(--ink);background:var(--snow)}
-img,video{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1280px,100% - 48px);margin:0 auto}
-.k{font:700 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
-.d{font-family:var(--disp);font-weight:800;letter-spacing:-.035em;line-height:.95}
-.i{font-family:var(--ser);font-style:italic;font-weight:400;letter-spacing:-.01em}
-.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:99px;font:700 15px var(--sans);transition:transform .3s var(--ease),background .3s,box-shadow .3s;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.b-sun{background:var(--sun);color:var(--night);box-shadow:0 10px 30px -10px rgba(255,199,44,.7)}
-.b-sun:hover{background:#ffd34f}
-.b-ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
-.b-ghost:hover{background:rgba(255,255,255,.1)}
-.b-ink{background:var(--night);color:#fff}
-.sample{display:inline-block;font:700 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 7px;border-radius:5px;border:1px dashed currentColor;opacity:.75;vertical-align:middle}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
-
-/* demo strip + ticker */
-.demo{background:#000;color:#c9d6ea;font-size:12.5px;text-align:center;padding:7px 14px}
-.demo a{color:var(--sun);text-decoration:underline}
-.tick{background:var(--sun);color:var(--night);overflow:hidden;white-space:nowrap;font:700 13px var(--sans);height:38px;display:flex;align-items:center}
-.tick .run{display:inline-flex;gap:46px;padding-left:46px;animation:run 38s linear infinite}
-.tick span::before{content:'✦';margin-right:14px}
-@keyframes run{to{transform:translateX(-50%)}}
-
-/* header */
-.hdr{position:sticky;top:0;z-index:60;transition:background .35s,box-shadow .35s}
-.hdr .in{display:flex;align-items:center;justify-content:space-between;height:74px}
-.hdr.solid{background:rgba(6,18,42,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--lineD)}
-.logo{display:flex;align-items:center;gap:11px;color:#fff}
-.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,#2aa0ee,#0d5fa6);display:grid;place-items:center;font:800 22px/1 var(--disp);letter-spacing:-.06em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
-.mark b{color:#fff}.mark i{color:var(--sun);font-style:normal}
-.logo .w{font:800 19px/1 var(--disp);letter-spacing:-.02em}.logo .w small{display:block;font:700 9.5px var(--sans);letter-spacing:.24em;color:var(--sun);margin-top:4px}
-.nav{display:flex;gap:30px;color:#dfe8f5;font-weight:600;font-size:14.5px}
-.nav a{position:relative}.nav a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--sun);transform:scaleX(0);transition:transform .3s var(--ease)}.nav a:hover::after{transform:none}
-.hdr .cta{display:flex;gap:10px;align-items:center}
-.hdr .cta .btn{height:44px;padding:0 20px;font-size:14px}
-.icb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.3);color:#fff}
-
-/* HERO film that shrinks into a card */
-.hero{position:relative;height:100svh;min-height:640px;margin-top:-74px;background:var(--night)}
-.hero .film{position:absolute;inset:0;clip-path:inset(var(--i,0%) round var(--rr,0px));will-change:clip-path;overflow:hidden}
-.hero video,.hero .film img{width:100%;height:100%;object-fit:cover}
-.hero .film::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,42,.55) 0%,rgba(6,18,42,.05) 35%,rgba(6,18,42,.25) 60%,rgba(6,18,42,.92) 100%)}
-.hero .copy{position:absolute;left:0;right:0;bottom:0;z-index:3;color:#fff;padding-bottom:42px;transform:translateY(var(--ty,0));opacity:var(--o,1)}
-.hero h1{font-size:clamp(52px,7.4vw,124px);max-width:14ch}
-.hero h1 .i{color:var(--sun);font-size:1.04em}
-.hero .sub{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:22px;flex-wrap:wrap}
-.hero .sub p{max-width:440px;color:#d6e2f3;font-size:17px}
-/* search pill */
-.find{margin-top:28px;display:grid;grid-template-columns:1.3fr 1fr 1fr auto;background:rgba(255,255,255,.96);border-radius:22px;padding:8px;gap:4px;color:var(--ink);box-shadow:var(--sh);max-width:900px}
-.find label{display:flex;flex-direction:column;padding:10px 18px;border-radius:16px;cursor:pointer;min-width:0}
-.find label:hover{background:var(--snow)}
-.find label span{font:700 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.find select{font:700 16px var(--sans);border:0;background:none;color:var(--ink);padding:3px 0 0;appearance:none;cursor:pointer;min-width:0;width:100%;text-overflow:ellipsis}
-.find .btn{height:auto;border-radius:16px;padding:0 30px}
-.stats{display:flex;gap:34px;margin-top:30px;color:#fff;flex-wrap:wrap}
-.stats b{font:800 30px/1 var(--disp);letter-spacing:-.03em;display:block}
-.stats span{font-size:13px;color:#aac0de}
-.scrollcue{position:absolute;right:28px;bottom:42px;z-index:3;writing-mode:vertical-rl;color:#cfe0f5;font:700 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:var(--o,1)}
-.scrollcue::after{content:'';display:inline-block;width:1px;height:60px;background:currentColor;margin-top:12px;animation:cue 2s infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* DEPARTURE BOARD */
-.board{background:var(--night);color:#fff;padding:120px 0 110px;position:relative;overflow:hidden}
-.board::before{content:'';position:absolute;inset:0;background:radial-gradient(900px 400px at 85% 0%,rgba(26,138,214,.35),transparent 60%)}
-.bhd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;position:relative}
-.bhd h2{font-size:clamp(40px,5.4vw,80px);max-width:12ch}
-.bhd h2 .i{color:var(--sun)}
-.bhd p{max-width:380px;color:#a9bdd9}
-.clock{font:700 14px var(--sans);color:var(--sun);letter-spacing:.1em}
-.fb{margin-top:54px;background:#030b1c;border-radius:24px;padding:22px;box-shadow:inset 0 0 0 1px var(--lineD),0 40px 80px -30px #000;position:relative}
-.fb .row{display:grid;grid-template-columns:130px minmax(0,1.6fr) minmax(0,1fr) 110px 120px 150px;gap:16px;align-items:center;padding:14px 10px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;border-radius:12px;transition:background .25s}
-.fb .row:hover{background:rgba(255,255,255,.04)}
-.fb .row.h{font:700 11px var(--sans);letter-spacing:.2em;color:#6f87ab;text-transform:uppercase;cursor:default}
-.fb .row.h:hover{background:none}
-.flap{display:flex;gap:3px;flex-wrap:nowrap;overflow:hidden}
-.flap i{font:700 clamp(13px,1.5vw,20px)/1 'Bricolage Grotesque',monospace;font-style:normal;width:1.08em;height:1.6em;display:grid;place-items:center;background:linear-gradient(#17233b 50%,#111b2f 50%);border-radius:4px;color:#f2f6fc;position:relative;flex:none;text-transform:uppercase}
-.flap i::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#030b1c}
-.flap.y i{color:var(--sun)}
-.flap i.f{animation:flip .09s linear}
-@keyframes flip{50%{transform:scaleY(.2)}}
-.st{font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;border-radius:7px;text-align:center}
-.st.ok{background:rgba(64,214,130,.14);color:#5fe39b}.st.low{background:rgba(255,199,44,.16);color:var(--sun)}
-.fb .go{justify-self:end;font:700 13px var(--sans);color:var(--sun);display:flex;gap:6px;align-items:center}
-.bnote{margin-top:16px;color:#6f87ab;font-size:12.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative}
-
-/* TRIP FINDER */
-.trips{padding:120px 0}
-.thd{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
-.thd h2{font-size:clamp(40px,5.4vw,82px);color:var(--night)}
-.thd h2 .i{color:var(--blue)}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
-.chip{height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);font:700 14px var(--sans);background:#fff;transition:all .25s}
-.chip:hover{border-color:var(--blue)}
-.chip.on{background:var(--night);border-color:var(--night);color:#fff}
-.srch{display:flex;align-items:center;gap:10px;height:52px;border-radius:99px;background:#fff;border:1.5px solid var(--line);padding:0 20px;min-width:300px}
-.srch input{border:0;outline:0;font:600 15px var(--sans);flex:1;background:none;min-width:0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:40px}
-.card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(6,18,42,.4);cursor:pointer;transition:transform .45s var(--ease),box-shadow .45s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(6,18,42,.5)}
-.card .ph{position:relative;aspect-ratio:4/4.3;overflow:hidden}
-.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.2s var(--ease)}
-.card .ph img.b{opacity:0}
-.card:hover .ph img.a{opacity:0}.card:hover .ph img.b{opacity:1;transform:scale(1.05)}
-.card .tags{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:8px}
-.pill{background:rgba(255,255,255,.92);color:var(--night);font:800 11.5px var(--sans);letter-spacing:.06em;padding:7px 11px;border-radius:99px;backdrop-filter:blur(8px)}
-.pill.y{background:var(--sun)}
-.card .nm{position:absolute;left:20px;right:20px;bottom:18px;color:#fff;z-index:2}
-.card .nm small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#cfe0f5}
-.card .nm h3{font:800 30px/1 var(--disp);letter-spacing:-.03em;margin-top:6px}
-.card .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,18,42,.85))}
-.card .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
-.card .bd p{color:var(--mute);font-size:14.5px;line-height:1.55}
-.card .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;gap:10px}
-.price small{display:block;font:700 10.5px var(--sans);letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
-.price b{font:800 26px/1.1 var(--disp);letter-spacing:-.03em}
-.price s{color:#97a5b8;font-size:14px;margin-left:6px}
-.card .ft .btn{height:44px;padding:0 18px;font-size:13.5px}
-.empty{grid-column:1/-1;text-align:center;padding:60px;color:var(--mute)}
-
-/* GROW FILM */
-.grow{height:250vh;position:relative;background:var(--snow)}
-.grow .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
-.grow .film{position:absolute;inset:0;clip-path:inset(var(--t,26%) var(--s,30%) round var(--r,30px));will-change:clip-path}
-.grow video{width:100%;height:100%;object-fit:cover}
-.grow .film::after{content:'';position:absolute;inset:0;background:rgba(6,18,42,calc(var(--g,0) * .35))}
-.grow .words{position:relative;z-index:2;display:flex;gap:.22em;font-size:clamp(54px,11vw,190px);color:#fff;text-shadow:0 10px 50px rgba(6,18,42,.45);pointer-events:none}
-.grow .w.l{transform:translateX(calc(-1 * var(--dd,0vw)))}.grow .w.r{transform:translateX(var(--dd,0vw))}
-.grow .cap{position:absolute;bottom:8vh;left:0;right:0;z-index:3;color:#fff;text-align:center;opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0)) * 20px))}
-.grow .cap p{max-width:520px;margin:0 auto 22px;color:#e3ecf8;font-size:17px}
-
-/* TRIBE polaroids */
-.tribe{padding:130px 0;background:#fff;overflow:hidden}
-.tribe .lay{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px;align-items:center}
-.tribe h2{font-size:clamp(40px,4.6vw,72px);color:var(--night)}
-.tribe h2 .i{color:var(--blue)}
-.tribe p.lead{margin-top:24px;font-size:18px;color:var(--mute);max-width:470px}
-.tribe ul{list-style:none;margin-top:30px;display:grid;gap:14px}
-.tribe li{display:flex;gap:14px;align-items:flex-start;font-weight:600}
-.tribe li b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:800 13px var(--disp)}
-.wall{position:relative;height:640px}
-.pol{position:absolute;background:#fff;padding:12px 12px 46px;border-radius:6px;box-shadow:0 30px 50px -24px rgba(6,18,42,.45),0 0 0 1px #eef2f7;transform:rotate(var(--rot)) translateY(var(--py,0));transition:transform .6s var(--ease),z-index 0s;width:var(--w)}
-.pol:hover{transform:rotate(0) scale(1.06);z-index:5}
-.pol img{width:100%;aspect-ratio:var(--ar,1);object-fit:cover;border-radius:2px}
-.pol figcaption{position:absolute;left:14px;right:14px;bottom:13px;font:400 21px/1 var(--ser);font-style:italic;color:#334}
-.pin{position:absolute;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(255,199,44,.75);transform:rotate(-3deg)}
-
-/* ROUTE timeline with travelling bus */
-.route{background:var(--night);color:#fff;padding:120px 0 130px;position:relative;overflow:hidden}
-.route h2{font-size:clamp(40px,5.2vw,78px);max-width:15ch}
-.route h2 .i{color:var(--sun)}
-.route .lead{color:#a9bdd9;max-width:520px;margin-top:18px}
-.road{position:relative;margin-top:70px}
-.road svg{width:100%;height:auto;overflow:visible}
-.road .base{fill:none;stroke:rgba(255,255,255,.12);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
-.road .done{fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round}
-.bus{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,199,44,.18),0 0 40px rgba(255,199,44,.6);z-index:3}
-.stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:26px}
-.stop{opacity:.35;transition:opacity .5s,transform .5s var(--ease);transform:translateY(10px)}
-.stop.on{opacity:1;transform:none}
-.stop .t{font:800 13px var(--sans);letter-spacing:.16em;color:var(--sun);text-transform:uppercase}
-.stop h4{font:800 24px/1.05 var(--disp);letter-spacing:-.02em;margin:8px 0 6px}
-.stop p{color:#a9bdd9;font-size:14.5px}
-
-/* WHY bento */
-.why{padding:120px 0}
-.why h2{font-size:clamp(40px,5.2vw,78px);color:var(--night);max-width:14ch}
-.why h2 .i{color:var(--blue)}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:20px;margin-top:50px}
-.bx{border-radius:26px;padding:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:#fff;box-shadow:0 1px 0 var(--line)}
-.bx h3{font:800 24px/1.05 var(--disp);letter-spacing:-.02em}
-.bx p{color:var(--mute);font-size:14.5px;margin-top:8px}
-.bx.big{grid-column:span 2;grid-row:span 2;color:#fff}
-.bx.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bx.big::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(6,18,42,.9))}
-.bx.big>*:not(img){position:relative;z-index:2}.bx.big p{color:#d5e2f3}
-.bx.sun{background:var(--sun)}.bx.sun p{color:#3b3210}
-.bx.blue{background:var(--blue);color:#fff}.bx.blue p{color:#dcefff}
-.bx .num{font:800 64px/1 var(--disp);letter-spacing:-.05em;margin-bottom:auto}
-.bx.wide{grid-column:span 2}
-
-/* REVIEWS */
-.rev{background:var(--blue);color:#fff;padding:120px 0;position:relative;overflow:hidden}
-.rev::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cpath d='M0 300 C150 200 250 400 600 260 M0 360 C200 260 300 460 600 320 M0 420 C180 330 330 520 600 380' stroke='%23ffffff' stroke-opacity='.08' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/900px}
-.rev .lay{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;align-items:start}
-.rev h2{font-size:clamp(40px,5vw,76px)}
-.rev h2 .i{color:var(--sun)}
-.quotes{display:grid;gap:20px}
-.q{background:#fff;color:var(--ink);border-radius:24px;padding:28px 30px;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
-.q:nth-child(2){margin-left:60px;background:var(--night);color:#fff}
-.q:nth-child(2) .who{color:#9fb6d6}
-.q .stars{color:var(--sun2);letter-spacing:3px;font-size:15px}
-.q blockquote{font:500 21px/1.4 var(--sans);letter-spacing:-.01em;margin:12px 0 14px}
-.q .who{font-size:13px;color:var(--mute);font-weight:700}
-
-/* NIGHT film CTA */
-.night{position:relative;min-height:92vh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:#000}
-.night video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
-.night::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.1),rgba(3,9,22,.7))}
-.night .in{position:relative;z-index:2;padding:80px 24px}
-.night h2{font-size:clamp(46px,7vw,118px);max-width:13ch;margin:18px auto 0}
-.night h2 .i{color:var(--sun)}
-.night p{color:#d5e2f3;max-width:520px;margin:22px auto 32px;font-size:17px}
-.night .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-
-/* GROUPS band */
-.groups{padding:110px 0;background:#fff}
-.groups .lay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.gp{border-radius:26px;overflow:hidden;position:relative;min-height:380px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
-.gp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.gp:hover img{transform:scale(1.06)}
-.gp::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(6,18,42,.92))}
-.gp>*:not(img){position:relative;z-index:2}
-.gp h3{font:800 32px/1 var(--disp);letter-spacing:-.03em;margin:8px 0}
-.gp p{color:#d5e2f3;font-size:14.5px;max-width:320px}
-
-/* FAQ */
-.faq{padding:120px 0}
-.faq .lay{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}
-.faq h2{font-size:clamp(40px,5vw,76px);color:var(--night)}
-.faq h2 .i{color:var(--blue)}
-details{border-bottom:1px solid var(--line);padding:22px 0}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:800 21px/1.25 var(--disp);letter-spacing:-.02em}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';font:500 30px/1 var(--sans);color:var(--blue);transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);margin-top:12px;max-width:640px}
-
-/* FOOTER */
-footer{background:var(--night);color:#cfdcef;padding:90px 0 30px;overflow:hidden}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
-footer h4{font:700 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#7d95b8;margin-bottom:16px}
-footer li{list-style:none;margin:9px 0}
-footer a:hover{color:var(--sun)}
-.giant{font:800 clamp(80px,19.5vw,330px)/.8 var(--disp);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);margin-top:80px;white-space:nowrap;text-align:center}
-.giant span{color:var(--sun);-webkit-text-stroke:0}
-.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--lineD);padding-top:22px;margin-top:20px;font-size:13px;color:#7d95b8}
-
-/* WhatsApp float + phone bar */
-.wa{position:fixed;right:22px;bottom:22px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:transform .3s}
-.wa:hover{transform:scale(1.08)}
-.mbar{display:none}
-
-/* TRIP SHEET */
-.scrim{position:fixed;inset:0;background:rgba(3,9,22,.6);backdrop-filter:blur(6px);z-index:90;opacity:0;pointer-events:none;transition:opacity .35s}
-.scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;top:0;right:0;bottom:0;width:min(1100px,100%);background:var(--snow);z-index:95;transform:translateX(102%);transition:transform .6s var(--ease);overflow-y:auto;overscroll-behavior:contain}
-.sheet.on{transform:none}
-.sh-top{position:relative;height:440px;color:#fff;overflow:hidden}
-.sh-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
-.sh-top::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,42,.4),transparent 30%,rgba(6,18,42,.9))}
-.sh-top .x{position:absolute;top:20px;right:20px;z-index:4;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--night);font-size:26px;line-height:1}
-.sh-top .tx{position:absolute;left:36px;right:36px;bottom:28px;z-index:3}
-.sh-top h2{font-size:clamp(38px,5vw,68px)}
-.thumbs{position:absolute;right:36px;bottom:32px;z-index:4;display:flex;gap:8px}
-.thumbs button{width:62px;height:62px;border-radius:12px;overflow:hidden;border:2px solid transparent;opacity:.7;transition:all .25s}
-.thumbs button.on{border-color:var(--sun);opacity:1}
-.thumbs img{width:100%;height:100%;object-fit:cover}
-.sh-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:34px;padding:34px 36px 60px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.fact{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 0 var(--line)}
-.fact small{font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.fact b{display:block;font:800 17px/1.2 var(--disp);margin-top:4px}
-.sec-t{font:800 26px var(--disp);letter-spacing:-.02em;margin:34px 0 16px;display:flex;align-items:center;gap:12px}
-.days{position:relative;padding-left:30px}
-.days::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(var(--blue) 0 6px,transparent 6px 12px)}
-.day{position:relative;padding:0 0 22px}
-.day::before{content:'';position:absolute;left:-27px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line)}
-.day b{font:800 17px var(--disp)}
-.day p{color:var(--mute);font-size:15px;margin-top:3px}
-.inc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.inc div{background:#fff;border-radius:14px;padding:13px 15px;font-weight:600;font-size:14.5px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 0 var(--line)}
-.inc div::before{content:'✓';color:var(--blue);font-weight:800}
-/* booking card */
-.book{position:sticky;top:20px;background:#fff;border-radius:26px;padding:24px;box-shadow:var(--sh);align-self:start}
-.steps{display:flex;gap:6px;margin-bottom:18px}
-.steps span{flex:1;height:5px;border-radius:5px;background:var(--line);transition:background .3s}
-.steps span.on{background:var(--blue)}
-.book h3{font:800 24px var(--disp);letter-spacing:-.02em}
-.book .lbl{font:700 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:18px 0 9px;display:block}
-.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.dates button{border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;transition:all .2s}
-.dates button b{display:block;font:800 17px var(--disp)}.dates button small{font-size:11.5px;color:var(--mute);font-weight:700}
-.dates button.on{border-color:var(--night);background:var(--night);color:#fff}.dates button.on small{color:var(--sun)}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.seg button{border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;font:700 13.5px var(--sans);transition:all .2s}
-.seg button small{display:block;font-size:11px;color:var(--mute)}
-.seg button.on{border-color:var(--blue);background:#eaf5fd}
-.qty{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:14px;padding:6px 6px 6px 16px;font-weight:700}
-.qty div{display:flex;align-items:center;gap:6px}
-.qty button{width:38px;height:38px;border-radius:10px;background:var(--snow);font:800 20px var(--sans)}
-.qty output{min-width:28px;text-align:center;font:800 18px var(--disp)}
-.sum{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:6px;font-size:14.5px}
-.sum div{display:flex;justify-content:space-between}
-.sum .tot{font:800 20px var(--disp)}
-.sum .now{color:var(--blue2);font-weight:800}
-.book .btn{width:100%;justify-content:center;margin-top:16px}
-.book .alt{display:block;text-align:center;margin-top:12px;font-weight:700;font-size:14px;color:#128C7E}
-.fld{display:grid;gap:10px}
-.fld input,.fld select{height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:600 15px var(--sans);width:100%;background:#fff;min-width:0}
-.fld input:focus{border-color:var(--blue);outline:0}
-.err{color:#c8333a;font-size:13px;font-weight:700;margin-top:8px;display:none}
-.pay{display:grid;gap:8px}
-.pay label{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;font-weight:700}
-.pay label:has(input:checked){border-color:var(--blue);background:#eaf5fd}
-.pay small{display:block;font-weight:600;color:var(--mute);font-size:12px}
-/* boarding pass */
-.pass{border-radius:22px;overflow:hidden;background:var(--night);color:#fff;position:relative}
-.pass .tp{padding:20px 22px;background:linear-gradient(120deg,var(--blue2),var(--blue))}
-.pass .tp small{font:700 10px var(--sans);letter-spacing:.2em;opacity:.8}
-.pass .rt{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.pass .rt b{font:800 30px/1 var(--disp);letter-spacing:-.03em}
-.pass .rt span{font-size:22px}
-.pass .rt em{display:block;font:600 12px var(--sans);font-style:normal;opacity:.8;margin-top:4px}
-.pass .cut{height:0;border-top:2px dashed rgba(255,255,255,.25);margin:0 16px;position:relative}
-.pass .cut::before,.pass .cut::after{content:'';position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#fff}
-.pass .cut::before{left:-28px}.pass .cut::after{right:-28px}
-.pass .bt{padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pass .bt small{font:700 9.5px var(--sans);letter-spacing:.18em;color:#7d95b8;text-transform:uppercase}
-.pass .bt b{display:block;font:800 16px var(--disp);margin-top:2px}
-.bars{height:46px;margin:2px 22px 20px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 9px,#fff 9px 12px,transparent 12px 14px);opacity:.85;border-radius:3px}
-.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);background:var(--night);color:#fff;padding:13px 20px;border-radius:99px;font-weight:700;font-size:14px;z-index:120;opacity:0;transition:all .35s;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* RESPONSIVE */
-@media (max-width:1100px){
- .nav{display:none}
- .fb .row{grid-template-columns:96px minmax(0,1.5fr) 92px 110px}
- .fb .row>:nth-child(3),.fb .row>:nth-child(6){display:none}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tribe .lay,.rev .lay,.faq .lay{grid-template-columns:1fr}
- .wall{height:560px}
- .sh-body{grid-template-columns:1fr}
- .book{position:relative;top:0}
- .fgrid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:760px){
- .wrap{width:calc(100% - 36px)}
- .hdr .cta .btn{display:none}
- .hero{height:auto;min-height:100svh}
- .hero .copy{position:relative;padding:118px 0 96px}
- .hero h1{font-size:clamp(46px,13vw,64px)}
- .hero .sub p{font-size:15.5px}
- .find{grid-template-columns:1fr 1fr;border-radius:20px}
- .find label:first-child{grid-column:1/-1}
- .find .btn{grid-column:1/-1;height:52px;justify-content:center}
- .stats{gap:22px}.stats b{font-size:24px}
- .scrollcue{display:none}
- .board,.trips,.tribe,.route,.why,.rev,.groups,.faq{padding:80px 0}
- .fb{padding:12px;border-radius:18px}
- .fb .row{grid-template-columns:84px minmax(0,1fr) 70px;gap:8px;padding:12px 2px}
- .flap{gap:2px}
- .fb .row>:nth-child(4){display:none}
- .flap i{font-size:12px;width:1.25em}
- .st{font-size:10px;padding:6px 6px;letter-spacing:.06em}
- .thd{grid-template-columns:1fr}
- .srch{min-width:0}
- .chips{flex-wrap:nowrap;overflow-x:auto;margin-left:-18px;margin-right:-18px;padding:0 18px 6px;scrollbar-width:none}
- .chip{flex:none}
- .grid{grid-template-columns:1fr;gap:18px}
- .grow{height:190vh}
- .wall{height:470px}
- .pol{padding:8px 8px 34px}.pol figcaption{font-size:16px;bottom:9px}
- .stops{grid-template-columns:1fr;gap:14px}
- .stop{opacity:1;transform:none;display:block;padding-left:18px;border-left:2px solid rgba(255,199,44,.45)}
- .stop h4{font-size:21px}
- .road{display:none}
- .bento{grid-template-columns:1fr;grid-auto-rows:auto}
- .bx{min-height:180px}.bx.big{grid-column:auto;grid-row:auto;min-height:380px}.bx.wide{grid-column:auto}
- .q:nth-child(2){margin-left:0}
- .q blockquote{font-size:18px}
- .groups .lay{grid-template-columns:1fr}
- .gp{min-height:320px}
- .fgrid{grid-template-columns:1fr}
- .wa{display:none}
- .mbar{display:grid;grid-template-columns:1fr auto;gap:10px;position:fixed;left:10px;right:10px;bottom:10px;z-index:70;background:var(--night);border-radius:20px;padding:10px 10px 10px 18px;align-items:center;color:#fff;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
- .mbar small{display:block;font-size:11px;color:#9fb6d6;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
- .mbar b{font:800 17px var(--disp)}
- .mbar .btn{height:46px;padding:0 18px;font-size:14px}
- footer{padding-bottom:100px}
- .sh-top{height:340px}
- .sh-top .tx{left:20px;right:20px;bottom:96px}
- .thumbs{left:20px;right:auto;bottom:20px}
- .thumbs button{width:52px;height:52px}
- .sh-body{padding:22px 18px 40px}
- .facts{grid-template-columns:1fr 1fr}
- .inc{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){
- *{animation:none!important;transition:none!important}
- .rv{opacity:1;transform:none}
- .hero .film{clip-path:none!important}
- .grow{height:auto}.grow .stage{position:relative;height:80vh}.grow .film{clip-path:none!important}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<div class="demo">Design preview by Kavimir for Nomadics Trips · photos from @nomadicstrips and Unsplash · prices marked <span class="sample" style="opacity:1">sample</span> are placeholders</div>
-<div class="tick" aria-label="Offers"><div class="run" id="tickRun"></div></div>
-
-<header class="hdr" id="hdr"><div class="wrap in">
- <a href="#top" class="logo" aria-label="Nomadics Trips home"><span class="mark"><b>N</b><i>t</i></span><span class="w">Nomadics<small>GROUP TRAVEL</small></span></a>
- <nav class="nav"><a href="#departures">Departures</a><a href="#trips">Trips</a><a href="#tribe">The tribe</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
- <div class="cta"><a class="icb" href="tel:+919211480610" aria-label="Call Nomadics"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a><a class="btn b-sun" href="#trips">Find your trip</a></div>
-</div></header>
-
+<body data-page="home">
 <main id="top">
-<!-- HERO -->
 <section class="hero" id="hero">
  <div class="film"><video id="heroV" autoplay muted loop playsinline preload="auto" poster="media/ridge-poster.jpg"><source src="media/ridge-540.mp4" media="(max-width:760px)" type="video/mp4"><source src="media/ridge.mp4" type="video/mp4"></video></div>
  <div class="copy"><div class="wrap">
   <span class="k" style="color:var(--sun)">Friday night departures · Delhi &amp; Chandigarh</span>
   <h1 class="d" style="margin-top:16px">Come as strangers. Leave with <span class="i">stories.</span></h1>
   <div class="sub"><p>Group trips to the mountains for 20–30 like-minded people who decided not to wait for their friends anymore. You pack, we handle the rest.</p></div>
-  <form class="find" id="find" onsubmit="return false">
+  <form class="find" onsubmit="return false">
    <label><span>Where to</span><select id="fWhere"><option value="">Anywhere in the hills</option></select></label>
    <label><span>When</span><select id="fWhen"></select></label>
-   <label><span>From</span><select id="fFrom"><option>Delhi</option><option>Chandigarh</option></select></label>
+   <label><span>From</span><select><option>Delhi</option><option>Chandigarh</option></select></label>
    <button class="btn b-sun" id="fGo" type="button">Show trips →</button>
   </form>
-  <div class="stats"><div><b>3,200+</b><span>happy travellers</span></div><div><b>20–30</b><span>people per batch</span></div><div><b>₹4,999</b><span>weekend trips from</span></div><div><b>₹1,000</b><span>holds your seat</span></div></div>
+  <div class="stats"><div><b>3,200+</b><span>happy travellers</span></div><div><b>20–30</b><span>people per batch</span></div><div><b>₹4,999</b><span>weekend trips from</span></div><div><b>₹1,000</b><span>holds your seat online</span></div></div>
  </div></div>
  <span class="scrollcue">Scroll</span>
 </section>
 
-<!-- DEPARTURE BOARD -->
 <section class="board" id="departures"><div class="wrap">
- <div class="bhd rv"><div><span class="k" style="color:var(--sun)">Departures · <span class="clock" id="clock">--:--</span> IST</span><h2 class="d" style="margin-top:16px">This Friday, <span class="i">someone</span> leaves for the hills.</h2></div><p>Every weekend trip leaves Delhi on Friday night and is back Monday morning. Tap a row to see the plan and hold a seat.</p></div>
- <div class="fb rv" id="fb" role="table" aria-label="Upcoming departures">
-  <div class="row h" role="row"><span>Date</span><span>Destination</span><span>From</span><span>Duration</span><span>Seats</span><span></span></div>
- </div>
- <div class="bnote"><span>Dates are the next Fridays; seat counts are a <span class="sample">sample</span> to show how live availability would look.</span><span>Christmas &amp; New Year batches: 15–31 Dec</span></div>
+ <div class="bhd rv"><div><span class="k" style="color:var(--sun)">Departures · <span class="clock" id="clock">--:--</span> IST</span><h2 class="d" style="margin-top:16px">This Friday, <span class="i">someone</span> leaves for the hills.</h2></div><p>Every weekend trip leaves Delhi on Friday night and is back Monday morning. Tap a row to see the plan and pay online to hold a seat.</p></div>
+ <div class="fb rv" id="fb" role="table" aria-label="Upcoming departures"><div class="row h" role="row"><span>Date</span><span>Destination</span><span>From</span><span>Duration</span><span>Seats</span><span></span></div></div>
+ <div class="bnote"><span>Dates are the next Fridays; seat counts are a <span class="sample">sample</span> of live availability from the admin panel.</span><span>Christmas &amp; New Year batches: 15–31 Dec</span></div>
 </div></section>
 
-<!-- TRIPS -->
-<section class="trips" id="trips"><div class="wrap">
- <div class="thd rv"><div><span class="k" style="color:var(--blue)">The trips</span><h2 class="d" style="margin-top:14px">Pick a mountain. <span class="i">We'll</span> bring the gang.</h2></div>
-  <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search Kasol, snow, trek…" aria-label="Search trips"></label></div>
- <div class="chips" id="chips"></div>
- <div class="grid" id="grid"></div>
+<section class="trips"><div class="wrap">
+ <div class="sh rv"><div><span class="k" style="color:var(--blue)">Most booked</span><h2 class="d" style="margin-top:14px">Weekend escapes, <span class="i">sorted.</span></h2></div><a class="more" href="trips.html">See all 9 trips →</a></div>
+ <div class="grid" id="feat" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))"></div>
 </div></section>
 
-<!-- GROW FILM -->
 <section class="grow" id="grow"><div class="stage">
  <div class="film"><video data-autoplay muted loop playsinline preload="metadata" poster="media/pangong-poster.jpg"><source src="media/pangong-540.mp4" media="(max-width:760px)" type="video/mp4"><source src="media/pangong.mp4" type="video/mp4"></video></div>
  <div class="words d"><span class="w l">Go</span><span class="w r">further.</span></div>
- <div class="cap"><span class="k" style="color:var(--sun)">Ladakh × Zanskar · 7N / 8D</span><p style="margin-top:12px">Pangong's blues, Gonbo Rangjon and the raw roads of Zanskar. Our longest trip, for when a weekend isn't enough.</p><button class="btn b-sun" data-open="zanskar">See the Zanskar plan</button></div>
+ <div class="cap"><span class="k" style="color:var(--sun)">Ladakh × Zanskar · 7N / 8D</span><p style="margin-top:12px">Pangong's blues, Gonbo Rangjon and the raw roads of Zanskar. Our longest trip, for when a weekend isn't enough.</p><a class="btn b-sun" href="trip.html?id=zanskar">See the Zanskar plan</a></div>
 </div></section>
 
-<!-- TRIBE -->
-<section class="tribe" id="tribe"><div class="wrap lay">
+<section class="tribe"><div class="wrap lay">
  <div class="rv"><span class="k" style="color:var(--blue)">The tribe</span><h2 class="d" style="margin-top:14px">You'll start as strangers. You <span class="i">won't</span> stay that way.</h2>
   <p class="lead">Somewhere between long drives, shared rooms, missed turns, deep conversations and chaotic group photos, the bus fills up with friends.</p>
-  <ul><li><b>1</b><span>An intro round on the bus, so nobody is "the new one" by sunrise.</span></li><li><b>2</b><span>A trip captain who stays with the group the whole way.</span></li><li><b>3</b><span>Girls-only batches for anyone who'd rather travel that way.</span></li></ul>
- </div>
- <div class="wall rv" id="wall">
+  <a class="more" style="margin-top:26px" href="about.html">How a Nomadics weekend works →</a></div>
+ <div class="wall rv">
   <figure class="pol" style="--rot:-6deg;--w:46%;left:0;top:30px;--ar:1.15"><span class="pin"></span><img src="img/real-snow-group.jpg" alt="A Nomadics group laughing in the snow at Solang" loading="lazy"><figcaption>Solang, day 2</figcaption></figure>
   <figure class="pol" style="--rot:5deg;--w:44%;right:0;top:0;--ar:1.2"><span class="pin"></span><img src="img/real-lake-group.jpg" alt="Nomadics travellers cheering by a mountain lake" loading="lazy"><figcaption>strangers on Friday</figcaption></figure>
   <figure class="pol" style="--rot:3deg;--w:42%;left:12%;bottom:0;--ar:1.3"><span class="pin"></span><img src="img/real-ridge-group.jpg" alt="A Manali–Jibhi group on a ridge" loading="lazy"><figcaption>Manali × Jibhi gang</figcaption></figure>
@@ -491,40 +57,7 @@ footer a:hover{color:var(--sun)}
  </div>
 </div></section>
 
-<!-- ROUTE -->
-<section class="route" id="how"><div class="wrap">
- <span class="k" style="color:var(--sun)">How a weekend works</span>
- <h2 class="d" style="margin-top:14px">Leave Friday night. <span class="i">Be back</span> for Monday.</h2>
- <p class="lead">No leave needed for most trips. This is how a usual 2N / 3D weekend runs.</p>
- <div class="road rv" id="road">
-  <svg viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"><path id="rp" class="base" d="M20 100 C 170 20, 300 20, 420 80 S 660 140, 780 60 S 1040 20, 1180 90"/><path id="rpd" class="done" d="M20 100 C 170 20, 300 20, 420 80 S 660 140, 780 60 S 1040 20, 1180 90"/></svg>
-  <div class="bus" id="bus"><svg width="28" height="28" viewBox="0 0 24 24" fill="#06122A"><path d="M4 16c0 .9.4 1.7 1 2.2V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.8c.6-.5 1-1.3 1-2.2V6c0-3.5-3.6-4-8-4S4 2.5 4 6zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3M18 11H6V6h12z"/></svg></div>
- </div>
- <div class="stops" id="stops">
-  <div class="stop"><span class="t">Fri · 9 PM</span><h4>Board in Delhi</h4><p>Pickup in Delhi or Chandigarh. Intro round, music, a bus of strangers.</p></div>
-  <div class="stop"><span class="t">Sat · sunrise</span><h4>Wake up in the hills</h4><p>Check in, breakfast with a view, first walk together.</p></div>
-  <div class="stop"><span class="t">Sat · night</span><h4>Bonfire</h4><p>Maggi, music and the stories that start the group chat.</p></div>
-  <div class="stop"><span class="t">Sunday</span><h4>The big day</h4><p>Trek, snow, river or temple, then the overnight ride home.</p></div>
-  <div class="stop"><span class="t">Mon · morning</span><h4>Back in Delhi</h4><p>Straight to work, with 25 new numbers in your phone.</p></div>
- </div>
-</div></section>
-
-<!-- WHY -->
-<section class="why" id="why"><div class="wrap">
- <span class="k rv" style="color:var(--blue)">Why Nomadics</span>
- <h2 class="d rv" style="margin-top:14px">The planning is <span class="i">ours.</span> The memories are yours.</h2>
- <div class="bento">
-  <div class="bx big rv"><img src="img/real-bus.jpg" alt="A full Nomadics bus of travellers smiling at the camera" loading="lazy"><span class="k" style="color:var(--sun)">3,200+ travellers so far</span><h3 style="font-size:34px;margin-top:10px">A bus full of people like you.</h3><p>Students, office crowd and solo travellers in their twenties, matched into groups of 20–30.</p></div>
-  <div class="bx sun rv"><span class="num">₹1,000</span><h3>Hold your seat</h3><p>Pay the rest closer to the trip.</p></div>
-  <div class="bx rv"><span class="num" style="color:var(--blue)">01</span><h3>Trip captain</h3><p>One person who handles everything and stays with the group.</p></div>
-  <div class="bx blue rv"><span class="num">♀</span><h3>Girls-only batches</h3><p>For women who want to travel with women.</p></div>
-  <div class="bx rv"><span class="num" style="color:var(--blue)">24/7</span><h3>On call</h3><p>A real number to call before, during and after: 92114 80610.</p></div>
-  <div class="bx wide rv" style="background:var(--night);color:#fff"><span class="k" style="color:var(--sun);margin-bottom:auto">Long weekends &amp; festivals</span><h3 style="font-size:28px">Diwali, Dussehra, Christmas, New Year: we run extra departures on every long weekend.</h3></div>
- </div>
-</div></section>
-
-<!-- REVIEWS -->
-<section class="rev" id="reviews"><div class="wrap lay">
+<section class="rev"><div class="wrap lay">
  <div class="rv"><span class="k" style="color:var(--sun)">From Google reviews</span><h2 class="d" style="margin-top:14px">“So glad I chose <span class="i">Nomadics.</span>”</h2><p style="margin-top:20px;color:#dcefff;max-width:380px">Real words from travellers' Google reviews, shared on our Instagram.</p><a class="btn b-sun" style="margin-top:26px" href="https://www.instagram.com/nomadicstrips/" target="_blank" rel="noopener">More on Instagram</a></div>
  <div class="quotes">
   <div class="q rv"><div class="stars">★★★★★</div><blockquote>“Going solo with Nomadics turned out to be one of the best decisions I've ever made. Everything was so well organized; I felt safe, comfortable and cared for.”</blockquote><div class="who">Google review · solo traveller</div></div>
@@ -533,227 +66,45 @@ footer a:hover{color:var(--sun)}
  </div>
 </div></section>
 
-<!-- GROUPS -->
-<section class="groups"><div class="wrap lay">
- <div class="gp rv"><img src="img/real-team.jpg" alt="The Nomadics team at their Diwali celebration" loading="lazy"><span class="k" style="color:var(--sun)">The crew</span><h3>Meet the people behind your trip</h3><p>A small Delhi team that plans every route, stay and bonfire itself.</p></div>
- <div class="gp rv"><img src="img/real-ridge-group.jpg" alt="A college batch on a mountain" loading="lazy"><span class="k" style="color:var(--sun)">College batches</span><h3>100+ pax? We've done it.</h3><p>Whole-college trips with buses, stays and captains sorted. Ask for a group quote.</p></div>
- <div class="gp rv"><img src="img/bonfire.jpg" alt="A bonfire in the mountains at night" loading="lazy"><span class="k" style="color:var(--sun)">Corporate offsites</span><h3>Take the team to the hills</h3><p>Offsites and team trips planned around your dates and budget.</p></div>
-</div></section>
-
-<!-- NIGHT CTA -->
-<section class="night" id="book">
+<section class="night">
  <video data-autoplay muted loop playsinline preload="metadata" poster="media/camp-night-poster.jpg"><source src="media/camp-night-540.mp4" media="(max-width:760px)" type="video/mp4"><source src="media/camp-night.mp4" type="video/mp4"></video>
- <div class="in"><span class="k" style="color:var(--sun)">Friday night, above the clouds</span><h2 class="d">Your seat on the next bus is <span class="i">₹1,000</span> away.</h2><p>Pick a trip, hold your seat, and meet your travel gang on Friday night.</p><div class="btns"><a class="btn b-sun" href="#trips">Choose a trip</a><a class="btn b-ghost" id="waBig" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
+ <div class="in"><span class="k" style="color:var(--sun)">Friday night, above the clouds</span><h2 class="d">Your seat on the next bus is <span class="i">₹1,000</span> away.</h2><p>Pick a trip, pay ₹1,000 online by UPI or card, and meet your travel gang on Friday night.</p><div class="btns"><a class="btn b-sun" href="trips.html">Choose a trip</a><a class="btn b-ghost" href="contact.html">Talk to us</a></div></div>
 </section>
-
-<!-- FAQ -->
-<section class="faq" id="faq"><div class="wrap lay">
- <div class="rv"><span class="k" style="color:var(--blue)">FAQ</span><h2 class="d" style="margin-top:14px">Good <span class="i">questions.</span></h2><p style="color:var(--mute);margin-top:18px;max-width:340px">Still unsure? Call 92114 80610 or 87501 45038, or write to nomadicstrips@gmail.com.</p></div>
- <div>
-  <details open><summary>I'm coming alone. Will it be awkward?</summary><p>Most people on a Nomadics trip come alone or with one friend. Groups are 20–30 like-minded travellers, the trip starts with an intro round on the bus, and a trip captain is with you throughout.</p></details>
-  <details><summary>How do I book?</summary><p>Choose a trip and a Friday, pay ₹1,000 to hold your seat, and the rest is paid before departure. You get your trip details and the group chat on WhatsApp.</p></details>
-  <details><summary>Are there girls-only trips?</summary><p>Yes. Some batches are girls-only, like the Manali × Jibhi strangers trip. Look for the girls-only tag or ask on WhatsApp.</p></details>
-  <details><summary>What's included in the price?</summary><p>Usually: Volvo or tempo traveller from Delhi/Chandigarh, stays, most meals, sightseeing and a trip captain. Each trip lists its own inclusions. <span class="sample">to confirm</span></p></details>
-  <details><summary>What if I need to cancel?</summary><p>Cancellation and date-change rules will be shown here and on your booking. <span class="sample">to confirm</span></p></details>
-  <details><summary>Can you plan a trip for our college or office?</summary><p>Yes. We've run 100+ person college batches and corporate trips. Send your dates and group size on WhatsApp for a quote.</p></details>
- </div>
-</div></section>
 </main>
 
-<footer><div class="wrap">
- <div class="fgrid">
-  <div><a href="#top" class="logo"><span class="mark"><b>N</b><i>t</i></span><span class="w">Nomadics<small>GROUP TRAVEL</small></span></a><p style="margin-top:18px;max-width:320px;color:#9fb6d6">More than trips, we create stories. Curated India getaways for people who'd rather go than wait.</p></div>
-  <div><h4>Trips</h4><ul id="fTrips"></ul></div>
-  <div><h4>Talk to us</h4><ul><li><a href="tel:+919211480610">+91 92114 80610</a></li><li><a href="tel:+918750145038">+91 87501 45038</a></li><li><a href="mailto:nomadicstrips@gmail.com">nomadicstrips@gmail.com</a></li></ul></div>
-  <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/nomadicstrips/" target="_blank" rel="noopener">Instagram · @nomadicstrips</a></li><li>Facebook · Nomadics Trips</li></ul></div>
- </div>
- <div class="giant" aria-hidden="true">NOMADIC<span>S</span></div>
- <div class="legal"><span>© 2026 Nomadics Trips · New Delhi</span><span>Website design preview by Kavimir</span></div>
-</div></footer>
-
-<a class="wa" id="waF" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2"/></svg></a>
-<div class="mbar" id="mbar"><div><small>Weekend trips from</small><b>₹4,999 · hold with ₹1,000</b></div><a class="btn b-sun" href="#trips">Find a trip</a></div>
-
-<!-- TRIP SHEET -->
-<div class="scrim" id="scrim"></div>
-<aside class="sheet" id="sheet" aria-modal="true" role="dialog" aria-labelledby="shName">
- <div class="sh-top"><img id="shImg" alt=""><button class="x" id="shX" aria-label="Close">×</button>
-  <div class="tx"><span class="k" id="shReg" style="color:var(--sun)"></span><h2 class="d" id="shName" style="margin-top:10px"></h2><p id="shHook" style="color:#d5e2f3;max-width:520px;margin-top:10px"></p></div>
-  <div class="thumbs" id="thumbs"></div></div>
- <div class="sh-body">
-  <div>
-   <div class="facts" id="facts"></div>
-   <h3 class="sec-t">The plan <span id="itS"></span></h3>
-   <div class="days" id="days"></div>
-   <h3 class="sec-t">Included <span class="sample">to confirm</span></h3>
-   <div class="inc"><div>Volvo / tempo traveller</div><div>Stays on twin / triple sharing</div><div>Breakfast &amp; dinner</div><div>Sightseeing as per plan</div><div>Trip captain throughout</div><div>Bonfire &amp; music night</div></div>
-  </div>
-  <div class="book" id="book">
-   <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
-   <!-- step 1 -->
-   <div data-step="1">
-    <h3>Hold your seat</h3>
-    <span class="lbl">Pick a Friday</span><div class="dates" id="dates"></div>
-    <span class="lbl">Room sharing</span><div class="seg" id="share"><button data-add="0" class="on">Quad<small>base</small></button><button data-add="800">Triple<small>+₹800</small></button><button data-add="1800">Double<small>+₹1,800</small></button></div>
-    <span class="lbl">Travellers</span><div class="qty"><span>People</span><div><button id="qm" aria-label="Fewer">−</button><output id="qn">1</output><button id="qp" aria-label="More">+</button></div></div>
-    <div class="sum" id="sum1"></div>
-    <button class="btn b-ink" id="to2">Continue · ₹1,000 / person now</button>
-    <a class="alt" id="waTrip" href="#" target="_blank" rel="noopener">or ask about this trip on WhatsApp</a>
-   </div>
-   <!-- step 2 -->
-   <div data-step="2" hidden>
-    <h3>Who's travelling?</h3>
-    <span class="lbl">Lead traveller</span>
-    <div class="fld"><input id="bn" placeholder="Full name" autocomplete="name"><input id="bp" placeholder="WhatsApp number" inputmode="tel" autocomplete="tel"><input id="be" placeholder="Email (optional)" type="email" autocomplete="email"><select id="bc"><option>Pickup: Delhi</option><option>Pickup: Chandigarh</option></select></div>
-    <p class="err" id="e2">Please add your name and a 10-digit mobile number.</p>
-    <button class="btn b-ink" id="to3">Continue to payment</button>
-    <button class="alt" style="width:100%;color:var(--mute)" data-back="1">← Back</button>
-   </div>
-   <!-- step 3 -->
-   <div data-step="3" hidden>
-    <h3>Pay to hold</h3>
-    <span class="lbl">Payment <span class="sample">demo · no real payment</span></span>
-    <div class="pay"><label><input type="radio" name="pm" checked> <span>UPI<small>GPay, PhonePe, Paytm</small></span></label><label><input type="radio" name="pm"> <span>Card<small>Visa, Mastercard, RuPay</small></span></label><label><input type="radio" name="pm"> <span>Net banking<small>All major banks</small></span></label></div>
-    <div class="sum" id="sum3"></div>
-    <button class="btn b-sun" id="to4">Pay <span id="payAmt"></span> &amp; hold seats</button>
-    <button class="alt" style="width:100%;color:var(--mute)" data-back="2">← Back</button>
-   </div>
-   <!-- step 4 -->
-   <div data-step="4" hidden>
-    <h3 style="margin-bottom:14px">You're on the bus! 🎉</h3>
-    <div class="pass" id="pass"></div>
-    <p style="color:var(--mute);font-size:14px;margin-top:14px">Your booking details were copied. The group chat link and packing list come on WhatsApp before Friday.</p>
-    <a class="btn b-ink" id="waConf" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-top:12px">Send booking on WhatsApp</a>
-   </div>
-  </div>
- </div>
-</aside>
-<div class="toast" id="toast"></div>
-
 <script src="trips.js"></script>
+<script src="assets/common.js"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>1-Math.pow(1-t,3);
-const inr=n=>'₹'+n.toLocaleString('en-IN');
-const T=id=>TRIPS.find(t=>t.id===id);
-const wa=m=>'https://wa.me/'+NT.wa+'?text='+encodeURIComponent(m);
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-
-/* ticker */
-const TK=['Christmas & New Year departures · 15–31 Dec','Manali × Jibhi · 2N/3D from ₹4,999','Book with just ₹1,000','Girls-only strangers trips','Every Friday from Delhi & Chandigarh','3,200+ happy travellers'];
-$('#tickRun').innerHTML=[...TK,...TK].map(t=>`<span>${t}</span>`).join('');
-
-/* upcoming Fridays */
-function fridays(n){const out=[];const d=new Date();d.setHours(12);d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));for(let i=0;i<n;i++){out.push(new Date(d));d.setDate(d.getDate()+7)}return out}
-const FR=fridays(6),fmt=d=>d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'}).toUpperCase();
-$('#fWhen').innerHTML='<option value="">Any Friday</option>'+FR.map((d,i)=>`<option value="${i}">Fri ${fmt(d)}</option>`).join('');
+$('#fWhen').innerHTML='<option value="">Any Friday</option>'+FR.slice(0,6).map((d,i)=>`<option value="${i}">Fri ${fmt(d)}</option>`).join('');
 $('#fWhere').innerHTML+=TRIPS.map(t=>`<option value="${t.id}">${t.n}</option>`).join('');
-$('#fGo').onclick=()=>{const w=$('#fWhere').value;if(w){openTrip(w)}else{location.hash='';document.getElementById('trips').scrollIntoView({behavior:'smooth'})}};
+$('#fGo').onclick=()=>{const w=$('#fWhere').value,d=$('#fWhen').value;location.href=w?`trip.html?id=${w}${d?'&d='+d:''}`:'trips.html'};
+$('#feat').innerHTML=['manali-jibhi','manali-kasol','chopta','triund'].map(id=>card(T(id))).join('');watchReveal();
 
-/* header solid after hero */
-const hdr=$('#hdr');
-
-/* DEPARTURE BOARD: split-flap */
-const DEP=[['manali-jibhi',0,9],['manali-kasol',0,4],['triund',1,12],['chopta',1,3],['chakrata',2,15],['manali-4d',2,6],['udaipur',3,11]];
+/* split-flap departure board */
+const DEP=[['manali-jibhi',0,9],['manali-kasol',0,4],['triund',1,12],['chopta',1,3],['chakrata',2,15],['manali-4d',2,6]];
 const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 function flapHTML(txt,len,cls=''){const s=txt.toUpperCase().padEnd(len,' ').slice(0,len);return `<span class="flap ${cls}" data-t="${s}">${[...s].map(c=>`<i>${c===' '?'&nbsp;':c}</i>`).join('')}</span>`}
 function flipTo(el,txt){const len=el.children.length,s=txt.toUpperCase().padEnd(len,' ').slice(0,len);[...el.children].forEach((c,i)=>{const target=s[i];let n=still?0:4+Math.floor(Math.random()*7)+i%4;const tick=()=>{if(n--<=0){c.innerHTML=target===' '?'&nbsp;':target;return}c.textContent=CH[Math.floor(Math.random()*CH.length)];c.classList.remove('f');void c.offsetWidth;c.classList.add('f');setTimeout(tick,55)};setTimeout(tick,i*22)})}
 const fb=$('#fb');let rows=[];
-function boardRows(){const mob=innerWidth<760;const L=mob?9:17;
- fb.querySelectorAll('.row:not(.h)').forEach(r=>r.remove());rows=[];
- DEP.slice(0,mob?5:6).forEach(([id,wk,seats],k)=>{const t=T(id);const r=document.createElement('div');r.className='row';r.setAttribute('role','row');r.dataset.open=id;r.tabIndex=0;
-  r.innerHTML=`${flapHTML(fmt(FR[wk]).replace(' ',''),mob?5:6,'y')}${flapHTML(t.short,L)}<span style="color:#a9bdd9;font-weight:700;font-size:14px">${t.from}</span><span style="font-weight:800">${t.d}</span><span class="st ${seats<6?'low':'ok'}">${seats<6?seats+' left':'Open'}</span><span class="go">Hold seat →</span>`;
+function boardRows(){const mob=innerWidth<760,L=mob?9:17;fb.querySelectorAll('.row:not(.h)').forEach(r=>r.remove());rows=[];
+ DEP.slice(0,mob?5:6).forEach(([id,wk,seats])=>{const t=T(id);const r=document.createElement('a');r.className='row';r.href=`trip.html?id=${id}&d=${wk}`;
+  r.innerHTML=`${flapHTML(fmt(FR[wk]).replace(' ',''),6,'y')}${flapHTML(t.short,L)}<span style="color:#a9bdd9;font-weight:700;font-size:14px">${t.from}</span><span style="font-weight:800">${t.d}</span><span class="st ${seats<6?'low':'ok'}">${seats<6?seats+' left':'Open'}</span><span class="go">Hold seat →</span>`;
   fb.appendChild(r);rows.push(r)})}
 boardRows();
-let boardOn=false;const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!boardOn){boardOn=true;rows.forEach((r,i)=>setTimeout(()=>{const f=r.querySelectorAll('.flap');f.forEach(x=>flipTo(x,x.dataset.t))},i*160))}}),{threshold:.3});bio.observe(fb);
-/* every few seconds one row flips to another trip, like a real board */
-let rot=0;setInterval(()=>{if(!boardOn||document.hidden||still)return;const r=rows[rot%rows.length];const pool=TRIPS.filter(t=>t.p);const t=pool[(rot*3+2)%pool.length];r.dataset.open=t.id;flipTo(r.querySelectorAll('.flap')[1],t.short);r.children[2].textContent=t.from;r.children[3].textContent=t.d;rot++},3600);
+let boardOn=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!boardOn){boardOn=true;rows.forEach((r,i)=>setTimeout(()=>r.querySelectorAll('.flap').forEach(x=>flipTo(x,x.dataset.t)),i*160))}}),{threshold:.3}).observe(fb);
+let rot=0;setInterval(()=>{if(!boardOn||document.hidden||still)return;const r=rows[rot%rows.length];const pool=TRIPS.filter(t=>t.p);const t=pool[(rot*3+2)%pool.length];r.href=`trip.html?id=${t.id}`;flipTo(r.querySelectorAll('.flap')[1],t.short);r.children[2].textContent=t.from;r.children[3].textContent=t.d;rot++},3600);
 function tickClock(){$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Kolkata'})}tickClock();setInterval(tickClock,15000);
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const was=innerWidth<760;boardRows();if(boardOn)rows.forEach(r=>r.querySelectorAll('.flap').forEach(x=>flipTo(x,x.dataset.t)))},250)});
+let rz,lastMob=innerWidth<760;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if((innerWidth<760)!==lastMob){lastMob=innerWidth<760;boardRows();if(boardOn)rows.forEach(r=>r.querySelectorAll('.flap').forEach(x=>flipTo(x,x.dataset.t)))}},250)});
 
-/* TRIP GRID */
-let F='all';
-$('#chips').innerHTML=FILTERS.map(([k,n])=>`<button class="chip ${k==='all'?'on':''}" data-f="${k}">${n}</button>`).join('');
-function card(t){const tag=t.tags.includes('girls')?'<span class="pill y">Girls-only batches</span>':t.tags.includes('xmas')?'<span class="pill y">Christmas batches</span>':'';
- return `<article class="card rv in" data-open="${t.id}" tabindex="0"><div class="ph"><img class="a" src="img/${t.img[0]}.jpg" alt="${t.n}" loading="lazy"><img class="b" src="img/${t.img[1]||t.img[0]}.jpg" alt="" loading="lazy"><div class="tags"><span class="pill">${t.d}</span>${tag}</div><div class="nm"><small>${t.region}</small><h3>${t.n}</h3></div></div>
- <div class="bd"><p>${t.hook}</p><div class="ft"><div class="price"><small>From · per person</small>${t.p?`<b>${inr(t.p)}</b>${t.was?`<s>${inr(t.was)}</s>`:''}${t.ps?' <span class="sample">sample</span>':''}`:'<b style="font-size:20px">Price on request</b>'}</div><span class="btn b-ink">View trip</span></div></div></article>`}
-function render(){const q=$('#q').value.trim().toLowerCase();const L=TRIPS.filter(t=>(F==='all'||t.tags.includes(F))&&(!q||(t.n+' '+t.region+' '+t.hook+' '+t.tags.join(' ')).toLowerCase().includes(q)));
- $('#grid').innerHTML=L.map(card).join('')||'<p class="empty">No trip matches that yet. Ask us on WhatsApp and we\'ll plan it.</p>'}
-render();
-$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;F=b.dataset.f;$$('.chip').forEach(c=>c.classList.toggle('on',c===b));render()};
-$('#q').oninput=render;
-$('#fTrips').innerHTML=TRIPS.slice(0,6).map(t=>`<li><a href="#" data-open="${t.id}">${t.n}</a></li>`).join('');
-
-/* scroll loop: hero shrink, header, grow film, route bus */
-const hero=$('#hero'),grow=$('#grow'),rp=$('#rp'),rpd=$('#rpd'),bus=$('#bus'),road=$('#road'),stops=$$('.stop');
-const RL=rp.getTotalLength();rpd.style.strokeDasharray=RL;rpd.style.strokeDashoffset=RL;
-function frame(){
- hdr.classList.toggle('solid',scrollY>innerHeight*.6);
- if(!still){
-  const hp=ease(clamp(scrollY/(hero.offsetHeight*.75)));
-  hero.style.setProperty('--i',(hp*6)+'% '+(hp*5)+'%');hero.style.setProperty('--rr',(hp*30)+'px');
-  hero.style.setProperty('--ty',(hp*-70)+'px');hero.style.setProperty('--o',1-hp*1.3);
-  const r=grow.getBoundingClientRect(),p=clamp(-r.top/(grow.offsetHeight-innerHeight)),g=ease(clamp(p/.7));
-  grow.style.setProperty('--t',(26*(1-g))+'%');grow.style.setProperty('--s',(30*(1-g))+'%');grow.style.setProperty('--r',(30*(1-g))+'px');
-  grow.style.setProperty('--dd',(g*(innerWidth<760?3:24))+'vw');grow.style.setProperty('--g',g);grow.style.setProperty('--co',clamp((p-.68)/.2));
- }
- if(road.offsetParent){const rr=road.getBoundingClientRect(),q=clamp((innerHeight*.8-rr.top)/(innerHeight*.75));
-  const pt=rp.getPointAtLength(q*RL),sc=rr.width/1200,sy=rr.height/140;bus.style.transform=`translate(${pt.x*sc}px,${pt.y*sy}px)`;rpd.style.strokeDashoffset=RL*(1-q);
-  stops.forEach((s,i)=>s.classList.toggle('on',q>=i/4-.02))}
- ticking=false}
+/* hero shrink + growing film */
+const hero=$('#hero'),grow=$('#grow');
+function frame(){if(!still){const hp=ease(clamp(scrollY/(hero.offsetHeight*.75)));
+ hero.style.setProperty('--i',(hp*6)+'% '+(hp*5)+'%');hero.style.setProperty('--rr',(hp*30)+'px');hero.style.setProperty('--ty',(hp*-70)+'px');hero.style.setProperty('--o',1-hp*1.3);
+ const r=grow.getBoundingClientRect(),p=clamp(-r.top/(grow.offsetHeight-innerHeight)),g=ease(clamp(p/.7));
+ grow.style.setProperty('--t',(26*(1-g))+'%');grow.style.setProperty('--s',(30*(1-g))+'%');grow.style.setProperty('--r',(30*(1-g))+'px');
+ grow.style.setProperty('--dd',(g*(innerWidth<760?3:24))+'vw');grow.style.setProperty('--g',g);grow.style.setProperty('--co',clamp((p-.68)/.2))}ticking=false}
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});frame();
-
-/* videos play only in view */
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
-$$('video[data-autoplay]').forEach(v=>vio.observe(v));
 if(still)$('#heroV').pause();
-
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$$('.rv').forEach(el=>io.observe(el));setTimeout(()=>$$('.rv').forEach(el=>el.classList.add('in')),3000);
-
-/* WhatsApp links */
-$('#waF').href=wa('Hi Nomadics! I found you on your website and want to know about your upcoming trips.');
-$('#waBig').href=wa('Hi Nomadics! Which trips are leaving this Friday?');
-
-/* TRIP SHEET + booking */
-let cur=null,step=1,dateI=0,add=0,qn=1;
-function openTrip(id){cur=T(id);if(!cur)return;step=1;dateI=0;add=0;qn=1;
- $('#shImg').src='img/'+cur.img[0]+'.jpg';$('#shImg').alt=cur.n;$('#shReg').textContent=cur.region+' · '+cur.d;$('#shName').textContent=cur.n;$('#shHook').textContent=cur.hook;
- $('#thumbs').innerHTML=cur.img.map((k,i)=>`<button class="${i?'':'on'}" data-im="${k}" aria-label="Photo ${i+1}"><img src="img/${k}.jpg" alt=""></button>`).join('');
- $('#facts').innerHTML=[['Duration',cur.d],['Pickup',cur.from],['Group','20–30 people'],['From',cur.p?inr(cur.p):'On request']].map(([a,b])=>`<div class="fact"><small>${a}</small><b>${b}</b></div>`).join('');
- $('#itS').innerHTML=cur.its?'<span class="sample">sample · to confirm</span>':'<span class="sample" style="color:#128C7E">from Nomadics</span>';
- $('#days').innerHTML=cur.it.map(([a,b])=>`<div class="day"><b>${a}</b><p>${b}</p></div>`).join('');
- $('#dates').innerHTML=FR.slice(0,cur.days>4?3:6).map((d,i)=>`<button data-di="${i}" class="${i?'':'on'}"><small>FRI</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-IN',{month:'short'})}</small></button>`).join('');
- $$('#share button').forEach((b,i)=>b.classList.toggle('on',!i));$('#qn').textContent=1;
- $('#waTrip').href=wa(`Hi Nomadics! I'm interested in the ${cur.n} (${cur.d}) trip. Can you share details?`);
- showStep(1);sum();
- $('#sheet').classList.add('on');$('#scrim').classList.add('on');document.body.style.overflow='hidden';$('#sheet').scrollTop=0;setTimeout(()=>$('#shX').focus(),300)}
-function closeTrip(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');document.body.style.overflow=''}
-function price(){return cur.p?(cur.p+add):null}
-function sum(){const p=price(),n=qn;const hold=1000*n;
- const h=p?`<div><span>${inr(p)} × ${n} ${n>1?'people':'person'}</span><span>${inr(p*n)}</span></div><div class="tot"><span>Trip total</span><span>${inr(p*n)}</span></div><div class="now"><span>Pay now to hold</span><span>${inr(hold)}</span></div>${cur.ps?'<div style="color:var(--mute);font-size:12.5px"><span>Prices on this trip are samples</span></div>':''}`:`<div class="tot"><span>Trip total</span><span>On request</span></div><div class="now"><span>Pay now to hold</span><span>${inr(hold)}</span></div>`;
- $('#sum1').innerHTML=h;$('#sum3').innerHTML=h;$('#payAmt').textContent=inr(hold)}
-function showStep(n){step=n;$$('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==n);$$('.steps span').forEach((s,i)=>s.classList.toggle('on',i<n));if(innerWidth<1100&&n>1)$('#book').scrollIntoView({behavior:'smooth',block:'start'})}
-document.addEventListener('click',e=>{
- const o=e.target.closest('[data-open]');if(o){e.preventDefault();openTrip(o.dataset.open);return}
- const im=e.target.closest('[data-im]');if(im){$('#shImg').src='img/'+im.dataset.im+'.jpg';$$('#thumbs button').forEach(b=>b.classList.toggle('on',b===im));return}
- const di=e.target.closest('[data-di]');if(di){dateI=+di.dataset.di;$$('#dates button').forEach(b=>b.classList.toggle('on',b===di));return}
- const sh=e.target.closest('#share button');if(sh){add=+sh.dataset.add;$$('#share button').forEach(b=>b.classList.toggle('on',b===sh));sum();return}
- const bk=e.target.closest('[data-back]');if(bk){showStep(+bk.dataset.back);return}
-});
-$$('.row').forEach(()=>{});fb.addEventListener('keydown',e=>{const r=e.target.closest('[data-open]');if(r&&e.key==='Enter')openTrip(r.dataset.open)});
-$('#grid').addEventListener('keydown',e=>{const r=e.target.closest('[data-open]');if(r&&e.key==='Enter')openTrip(r.dataset.open)});
-$('#qp').onclick=()=>{qn=Math.min(10,qn+1);$('#qn').textContent=qn;sum()};$('#qm').onclick=()=>{qn=Math.max(1,qn-1);$('#qn').textContent=qn;sum()};
-$('#to2').onclick=()=>showStep(2);
-$('#to3').onclick=()=>{const ok=$('#bn').value.trim().length>1&&/^[6-9]\d{9}$/.test($('#bp').value.replace(/\D/g,'').slice(-10));$('#e2').style.display=ok?'none':'block';if(ok)showStep(3)};
-$('#to4').onclick=()=>{const d=FR[dateI],ref='NT-'+Math.floor(1000+Math.random()*9000),name=$('#bn').value.trim(),from=$('#bc').value.replace('Pickup: ','');
- $('#pass').innerHTML=`<div class="tp"><small>NOMADICS · BOARDING PASS</small><div class="rt"><div><b>${from==='Delhi'?'DEL':'CHD'}</b><em>${from}</em></div><span>🚌</span><div style="text-align:right"><b>${cur.short.slice(0,3).toUpperCase()}</b><em>${cur.short}</em></div></div></div><div class="cut"></div>
- <div class="bt"><div><small>Traveller</small><b>${name.split(' ')[0]}${qn>1?' +'+(qn-1):''}</b></div><div><small>Departs</small><b>Fri ${d.getDate()} ${d.toLocaleDateString('en-IN',{month:'short'})} · 9 PM</b></div><div><small>Trip</small><b>${cur.d}</b></div><div><small>Booking</small><b>${ref}</b></div><div><small>Paid</small><b>${inr(1000*qn)}</b></div><div><small>Seats</small><b>${qn}</b></div></div><div class="bars"></div>`;
- const m=`Hi Nomadics! I've held ${qn} seat(s) on ${cur.n} (${cur.d}), Friday ${d.getDate()} ${d.toLocaleDateString('en-IN',{month:'short'})}, pickup ${from}. Booking ${ref}. Name: ${name}.`;
- navigator.clipboard?.writeText(m).catch(()=>{});$('#waConf').href=wa(m);showStep(4);toast('Seats held · details copied')};
-$('#shX').onclick=closeTrip;$('#scrim').onclick=closeTrip;addEventListener('keydown',e=>{if(e.key==='Escape')closeTrip()});
 </script>
 </body>
 </html>

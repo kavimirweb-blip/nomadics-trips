@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All trips · Nomadics Trips</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="trips">
+<main>
+<section class="pbanner"><img src="img/kasol.jpg" alt="The Parvati river near Kasol">
+ <div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Trips</div><h1 class="d">Pick a mountain. <span class="i">We'll</span> bring the gang.</h1><p>Weekend escapes, treks, snow trips and longer journeys. Every trip leaves Delhi on a Friday, and every seat can be held online for ₹1,000.</p></div>
+</section>
+
+<section class="trips" style="padding-top:60px"><div class="wrap">
+ <div class="thd"><div><span class="k" style="color:var(--blue)">Filter</span>
+  <div class="chips" id="chips" style="margin-top:14px"></div>
+  <div class="months" id="months"></div></div>
+  <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search Kasol, snow, trek…" aria-label="Search trips"></label></div>
+ <div class="sortbar"><span id="count"></span><label>Sort <select id="sort"><option value="pop">Most booked</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="d">Shortest first</option></select></label></div>
+ <div class="grid" id="grid"></div>
+ <div class="custom rv"><div><span class="k" style="color:var(--sun)">Your dates, your group</span><h3>College batch, office offsite or a private trip for your gang?</h3><p>We've run 100+ person college trips and corporate offsites. Tell us the group size and dates and we'll send a plan with a price.</p></div><a class="btn b-sun" href="contact.html#enquiry">Plan a custom trip</a></div>
+</div></section>
+</main>
+<script src="trips.js"></script>
+<script src="assets/common.js"></script>
+<script>
+let F=qs('f')||'all',M='';
+$('#chips').innerHTML=FILTERS.map(([k,n])=>`<button class="chip ${k===F?'on':''}" data-f="${k}">${n}</button>`).join('');
+$('#months').innerHTML=['Dec 2026','Jan 2027','Feb 2027','Mar 2027'].map(m=>`<button data-m="${m}">${m}</button>`).join('');
+const ORDER=['manali-jibhi','manali-kasol','triund','chopta','manali-4d','chakrata','rishikesh','udaipur','zanskar'];
+function render(){const q=$('#q').value.trim().toLowerCase(),s=$('#sort').value;
+ let L=TRIPS.filter(t=>(F==='all'||t.tags.includes(F))&&(!q||(t.n+' '+t.region+' '+t.hook+' '+t.tags.join(' ')).toLowerCase().includes(q))&&(!M||!(M.startsWith('Dec')&&t.id==='zanskar')));
+ L.sort((a,b)=>s==='lo'?(a.p||1e9)-(b.p||1e9):s==='hi'?(b.p||0)-(a.p||0):s==='d'?a.days-b.days:ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+ $('#count').textContent=L.length+' trip'+(L.length===1?'':'s')+(M?' with departures in '+M:'');
+ $('#grid').innerHTML=L.map(card).join('')||'<p class="empty">No trip matches that yet. Ask us on WhatsApp and we\'ll plan it.</p>';watchReveal()}
+render();
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;F=b.dataset.f;$$('.chip').forEach(c=>c.classList.toggle('on',c===b));render()};
+$('#months').onclick=e=>{const b=e.target.closest('button');if(!b)return;M=M===b.dataset.m?'':b.dataset.m;$$('#months button').forEach(c=>c.classList.toggle('on',c.dataset.m===M));render()};
+$('#q').oninput=render;$('#sort').onchange=render;
+</script>
+</body>
+</html>

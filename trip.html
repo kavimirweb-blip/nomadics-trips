@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trip · Nomadics Trips</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="trips">
+<main>
+<section class="tgal" id="tgal">
+ <div class="tx"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="trips.html">Trips</a> / <span id="crumb"></span></div>
+  <span class="k" id="reg" style="color:var(--sun)"></span><h1 class="d" id="tname" style="margin-top:12px"></h1><p id="thook" style="color:#d5e2f3;max-width:560px;margin-top:14px;font-size:17px"></p>
+  <div class="dots" id="dots"></div></div></div>
+</section>
+<nav class="tnav"><div class="wrap"><a href="#overview">Overview</a><a href="#plan">Day-wise plan</a><a href="#included">Included</a><a href="#photos">Photos</a><a href="#carry">What to carry</a><a href="#policy">Policies</a><a href="#book" style="color:var(--blue2)">Book now ↓</a></div></nav>
+
+<div class="wrap tlay">
+ <div>
+  <section class="blk" id="overview"><div class="facts" id="facts"></div>
+   <h2 style="margin-top:34px">Trip highlights</h2><div class="hl" id="hl"></div></section>
+  <section class="blk" id="plan"><h2>The plan <span id="itS"></span></h2><div class="days" id="days"></div></section>
+  <section class="blk" id="included"><h2>What's included <span class="sample">to confirm</span></h2>
+   <div class="inc"><div>Volvo / tempo traveller from Delhi</div><div>Stays on twin / triple / quad sharing</div><div>Breakfast &amp; dinner</div><div>Sightseeing as per the plan</div><div>Trip captain throughout</div><div>Bonfire &amp; music night</div></div>
+   <h2 style="margin-top:30px;font-size:24px">Not included</h2>
+   <div class="inc exc"><div>Lunch and snacks</div><div>Adventure activities (paragliding, rafting)</div><div>Entry tickets &amp; personal expenses</div><div>5% GST <span class="sample">to confirm</span></div></div></section>
+  <section class="blk" id="photos"><h2>Photos</h2><div class="gal2" id="gal2"></div></section>
+  <section class="blk" id="carry"><h2>What to carry</h2><div class="carry"><span>🧥 Heavy jacket</span><span>👟 Trek shoes</span><span>🧤 Gloves &amp; cap</span><span>🪪 Govt. ID</span><span>💊 Basic medicines</span><span>🔋 Power bank</span><span>🧴 Sunscreen</span><span>🎒 Day backpack</span></div></section>
+  <section class="blk" id="policy"><h2>Policies <span class="sample">to confirm</span></h2>
+   <div class="policy"><div><span>Seat hold</span><b>₹1,000 per person, paid online</b></div><div><span>Balance payment</span><b>Before departure</b></div><div><span>Cancellation 15+ days before</span><b>To confirm</b></div><div><span>Cancellation within 7 days</span><b>To confirm</b></div><div><span>Date change</span><b>To confirm</b></div></div></section>
+ </div>
+
+ <aside class="book" id="book">
+  <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+  <h3>Hold your seat</h3>
+  <p style="color:var(--mute);font-size:14px;margin-top:4px">Pay ₹1,000 per person online now, the rest later.</p>
+  <span class="lbl">Pick a Friday</span><div class="dates" id="dates"></div>
+  <span class="lbl">Room sharing</span><div class="seg" id="share"><button data-add="0" class="on">Quad<small>base</small></button><button data-add="800">Triple<small>+₹800</small></button><button data-add="1800">Double<small>+₹1,800</small></button></div>
+  <span class="lbl">Travellers</span><div class="qty"><span>People</span><div><button id="qm" aria-label="Fewer">−</button><output id="qn">1</output><button id="qp" aria-label="More">+</button></div></div>
+  <div class="sum" id="sum"></div>
+  <a class="btn b-sun" id="go" href="#">Continue to secure checkout →</a>
+  <div class="secure" style="justify-content:center"><span>🔒 Secure payment</span><span>UPI · Cards · Net banking</span></div>
+  <a class="alt" id="waTrip" href="#" target="_blank" rel="noopener">or ask about this trip on WhatsApp</a>
+ </aside>
+</div>
+
+<section class="related"><div class="wrap"><div class="sh"><div><span class="k" style="color:var(--blue)">You may also like</span><h2 class="d" style="margin-top:12px">More <span class="i">weekends</span></h2></div><a class="more" href="trips.html">All trips →</a></div><div class="grid" id="rel"></div></div></section>
+</main>
+<script src="trips.js"></script>
+<script src="assets/common.js"></script>
+<script>
+const cur=T(qs('id'))||TRIPS[0];
+document.title=cur.n+' · Nomadics Trips';
+$('#crumb').textContent=cur.short;$('#reg').textContent=cur.region+' · '+cur.d+' · from '+cur.from;$('#tname').textContent=cur.n;$('#thook').textContent=cur.hook;
+/* gallery slideshow */
+$('#tgal').insertAdjacentHTML('afterbegin',cur.img.map((k,i)=>`<div class="sl ${i?'':'on'}"><img src="img/${k}.jpg" alt="${cur.n} photo ${i+1}"></div>`).join(''));
+$('#dots').innerHTML=cur.img.map((k,i)=>`<button class="${i?'':'on'}" data-i="${i}" aria-label="Photo ${i+1}"><img src="img/${k}.jpg" alt=""></button>`).join('');
+let si=0;const show=i=>{si=i;$$('.sl').forEach((s,k)=>s.classList.toggle('on',k===i));$$('#dots button').forEach((b,k)=>b.classList.toggle('on',k===i))};
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);clearInterval(auto)}};
+const auto=still?0:setInterval(()=>show((si+1)%cur.img.length),5000);
+/* content */
+$('#facts').innerHTML=[['Duration',cur.d],['Pickup',cur.from],['Group','20–30 people'],['From',cur.p?inr(cur.p)+(cur.ps?' *':''):'On request']].map(([a,b])=>`<div class="fact"><small>${a}</small><b>${b}</b></div>`).join('');
+const HL={Himachal:[['🏔️','Snow & pine valleys'],['🔥','Bonfire night'],['🎒','Easy for first-timers']],Uttarakhand:[['🛕','Temples & treks'],['🌄','Summit sunrise'],['🔥','Camp & bonfire']],Rajasthan:[['🏰','Palaces & lakes'],['🌅','Sunset boat ride'],['🍽️','Rooftop dinners']],Ladakh:[['🏞️','Pangong lake'],['🛣️','High-altitude roads'],['🏕️','Remote Zanskar']]};
+$('#hl').innerHTML=(HL[cur.region]||HL.Himachal).map(([e,t])=>`<div><span>${e}</span><b>${t}</b></div>`).join('');
+$('#itS').innerHTML=cur.its?'<span class="sample">sample · to confirm</span>':'<span class="sample" style="color:#128C7E">from Nomadics</span>';
+$('#days').innerHTML=cur.it.map(([a,b])=>`<div class="day"><b>${a}</b><p>${b}</p></div>`).join('');
+const g=[...cur.img];while(g.length<5)g.push(['bonfire','road','flags','camp-night'][g.length%4]);
+$('#gal2').innerHTML=g.slice(0,5).map(k=>`<img src="img/${k}.jpg" alt="" loading="lazy">`).join('');
+/* booking card */
+let dateI=Math.min(+(qs('d')||0),5),add=0,qn=1;const SEATS=[9,4,12,3,15,6];
+$('#dates').innerHTML=FR.slice(0,cur.days>4?3:6).map((d,i)=>`<button data-di="${i}" class="${i===dateI?'on':''}"><small>FRI</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-IN',{month:'short'})} · ${SEATS[i]<6?SEATS[i]+' left':'open'}</small></button>`).join('');
+function sum(){const p=cur.p?cur.p+add:null;
+ $('#sum').innerHTML=(p?`<div><span>${inr(p)} × ${qn} ${qn>1?'people':'person'}</span><span>${inr(p*qn)}</span></div><div class="tot"><span>Trip total</span><span>${inr(p*qn)}</span></div>`:`<div class="tot"><span>Trip total</span><span>On request</span></div>`)+`<div class="now"><span>Pay online now</span><span>${inr(1000*qn)}</span></div>${cur.ps?'<div style="color:var(--mute);font-size:12.5px"><span>* Prices on this trip are samples</span></div>':''}`;
+ $('#go').href=`checkout.html?id=${cur.id}&d=${dateI}&s=${add}&n=${qn}`}
+sum();
+$('#dates').onclick=e=>{const b=e.target.closest('button');if(!b)return;dateI=+b.dataset.di;$$('#dates button').forEach(x=>x.classList.toggle('on',x===b));sum()};
+$('#share').onclick=e=>{const b=e.target.closest('button');if(!b)return;add=+b.dataset.add;$$('#share button').forEach(x=>x.classList.toggle('on',x===b));sum()};
+$('#qp').onclick=()=>{qn=Math.min(10,qn+1);$('#qn').textContent=qn;sum()};$('#qm').onclick=()=>{qn=Math.max(1,qn-1);$('#qn').textContent=qn;sum()};
+$('#waTrip').href=wa(`Hi Nomadics! I'm interested in the ${cur.n} (${cur.d}) trip. Can you share details?`);
+$('#rel').innerHTML=TRIPS.filter(t=>t.id!==cur.id&&t.p).slice(0,3).map(card).join('');watchReveal();
+</script>
+</body>
+</html>

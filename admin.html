@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nomadics Admin</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Nomadics admin panel: DESIGN ONLY. Data is sample data plus any bookings / visits / enquiries made on the demo site in this browser. Nothing is saved to a server. */
+:root{--night:#06122A;--night2:#0d1f42;--blue:#1A8AD6;--blue2:#0E6FB8;--sun:#FFC72C;--bg:#F3F6FA;--card:#fff;--ink:#0A1628;--mute:#64748B;--line:#E3E9F1;--ok:#1f9d5c;--warn:#d98a00;--bad:#d14343;--disp:'Bricolage Grotesque',system-ui,sans-serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font:500 14.5px/1.5 var(--sans);color:var(--ink);background:var(--bg)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+input,select,textarea{font:600 14px var(--sans);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.d{font-family:var(--disp);font-weight:800;letter-spacing:-.025em}
+/* login */
+.login{position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:1.1fr 1fr;background:#fff}
+.login.off{display:none}
+.login .art{position:relative;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:56px}
+.login .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.login .art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,42,.2),rgba(6,18,42,.9))}
+.login .art>*:not(img){position:relative;z-index:2}
+.login .art h1{font:800 54px/1 var(--disp);letter-spacing:-.04em;max-width:12ch}
+.login form{display:flex;flex-direction:column;justify-content:center;padding:60px min(8vw,110px);gap:14px}
+.login h2{font:800 34px var(--disp);letter-spacing:-.03em}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font:700 12px var(--sans);color:var(--mute);letter-spacing:.05em}
+.fld input,.fld select,.fld textarea{height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 13px;background:#fff;width:100%;min-width:0}
+.fld textarea{height:96px;padding:11px 13px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 4px rgba(26,138,214,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:12px;font:800 13.5px var(--sans);white-space:nowrap;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.b-pri{background:var(--blue);color:#fff}.b-pri:hover{background:var(--blue2)}
+.b-sun{background:var(--sun);color:var(--night)}
+.b-ink{background:var(--night);color:#fff}
+.b-ghost{border:1.5px solid var(--line);background:#fff}
+.b-red{background:#fdecec;color:var(--bad)}
+.b-wa{background:#25D366;color:#fff}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#2aa0ee,#0d5fa6);display:grid;place-items:center;font:800 19px/1 var(--disp);letter-spacing:-.06em;color:#fff;flex:none}
+.mark i{color:var(--sun);font-style:normal}
+/* shell */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:var(--night);color:#c9d7ec;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:none}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 22px;color:#fff}
+.brand b{font:800 18px var(--disp)}.brand small{display:block;font:700 10px var(--sans);letter-spacing:.2em;color:var(--sun)}
+.side .grp{font:800 10.5px var(--sans);letter-spacing:.18em;color:#5f7aa3;padding:16px 10px 6px;text-transform:uppercase}
+.side button{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;font-weight:700;text-align:left;width:100%;transition:background .2s}
+.side button:hover{background:rgba(255,255,255,.06)}
+.side button.on{background:var(--blue);color:#fff}
+.side button .bd{margin-left:auto;background:var(--sun);color:var(--night);font:800 11px var(--sans);padding:2px 7px;border-radius:99px}
+.side .ic{width:20px;text-align:center}
+.side .me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:14px 8px 4px;border-top:1px solid rgba(255,255,255,.08)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--sans);color:#fff;flex:none}
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:30;background:rgba(243,246,250,.9);backdrop-filter:blur(10px);display:flex;align-items:center;gap:14px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.top h1{font:800 24px var(--disp);letter-spacing:-.03em}
+.top .srch{margin-left:auto;display:flex;align-items:center;gap:8px;height:42px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;width:min(340px,40vw)}
+.top .srch input{border:0;outline:0;flex:1;min-width:0;background:none}
+.bell{position:relative;width:42px;height:42px;border-radius:12px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center}
+.bell i{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.menu{display:none}
+.view{padding:26px 28px 60px}
+.demo{background:#fff6d9;border:1px dashed #e8c766;color:#6b5400;border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;margin-bottom:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo a{text-decoration:underline}
+/* cards */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 1px 0 var(--line)}
+.kpi small{font:700 11.5px var(--sans);color:var(--mute);letter-spacing:.04em}
+.kpi b{display:block;font:800 28px/1.1 var(--disp);letter-spacing:-.03em;margin-top:6px}
+.kpi .dl{font:800 12px var(--sans);margin-top:6px}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.kpi.hero{background:var(--night);color:#fff}.kpi.hero small{color:#9fb6d6}
+.row2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.box{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 1px 0 var(--line);min-width:0}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.bh h3{font:800 18px var(--disp);letter-spacing:-.02em}
+.seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px}
+.seg button{padding:6px 11px;border-radius:8px;font:800 12px var(--sans);color:var(--mute)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.chart{position:relative;height:250px}
+.chart svg{width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--night);color:#fff;font:800 12px var(--sans);padding:6px 9px;border-radius:8px;transform:translate(-50%,-120%);opacity:0;transition:opacity .15s;white-space:nowrap}
+.bars-h{display:grid;gap:12px}
+.bars-h .r{display:grid;grid-template-columns:120px 1fr 70px;gap:10px;align-items:center;font-weight:700;font-size:13px}
+.bars-h .tr{height:10px;background:var(--bg);border-radius:9px;overflow:hidden}
+.bars-h .tr i{display:block;height:100%;border-radius:9px;background:var(--blue)}
+.dep{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.dep:last-child{border:0}
+.dt{background:var(--bg);border-radius:12px;text-align:center;padding:6px 0;font:800 11px var(--sans);color:var(--mute)}
+.dt b{display:block;font:800 19px var(--disp);color:var(--ink)}
+.fill{height:7px;background:var(--bg);border-radius:9px;overflow:hidden;margin-top:6px}.fill i{display:block;height:100%;background:var(--sun)}
+/* table */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools .fld{flex-direction:row}
+.tools select,.tools input{height:40px;border:1.5px solid var(--line);border-radius:11px;padding:0 11px;background:#fff;min-width:0}
+.tw{overflow-x:auto;background:var(--card);border-radius:18px;box-shadow:0 1px 0 var(--line)}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);background:#fafcfe;white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.cl{cursor:pointer}tr.cl:hover td{background:#f7fafd}
+tr:last-child td{border:0}
+.pill{display:inline-block;font:800 11.5px var(--sans);padding:4px 9px;border-radius:99px}
+.p-ok{background:#e5f6ec;color:var(--ok)}.p-hold{background:#fff4d6;color:#8a6200}.p-bad{background:#fdecec;color:var(--bad)}.p-blue{background:#e6f2fb;color:var(--blue2)}.p-grey{background:#eef1f5;color:var(--mute)}
+.new{background:var(--sun);color:var(--night);font:800 10px var(--sans);padding:2px 6px;border-radius:5px;margin-left:6px;letter-spacing:.05em}
+.who{display:flex;align-items:center;gap:10px}
+.who small{display:block;color:var(--mute);font-weight:600;font-size:12px}
+.ia{display:flex;gap:6px}
+.ib{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--bg);font-size:14px}
+.ib:hover{background:#e6f2fb}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(6,18,42,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:90;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.7,.1,1);overflow-y:auto;overscroll-behavior:contain}
+.drw.on{transform:none}
+.drw.wide{width:min(980px,100%)}
+.dh{position:sticky;top:0;background:#fff;padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2}
+.dh h3{font:800 20px var(--disp)}
+.db{padding:20px 22px;display:grid;gap:14px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv div{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 0 var(--line)}
+.kv small{display:block;font:700 11px var(--sans);color:var(--mute)}
+.kv b{font:800 15px var(--disp)}
+.tl{display:grid;gap:0;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 0 var(--line)}
+.tl div{display:grid;grid-template-columns:18px 1fr auto;gap:10px;padding:8px 0;font-size:13.5px}
+.tl div::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--ok);margin-top:5px}
+.tl div.p::before{background:var(--sun)}
+.tl span{color:var(--mute);font-size:12.5px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+/* trips admin */
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tc{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column}
+.tc .im{height:150px;position:relative}
+.tc .im img{width:100%;height:100%;object-fit:cover}
+.tc .im .pill{position:absolute;top:10px;left:10px}
+.tc .bd2{padding:14px 16px;display:grid;gap:8px;flex:1}
+.tc h4{font:800 18px var(--disp)}
+.tc .mt{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;font-weight:700}
+.tc .ft{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.sw{position:relative;width:42px;height:24px;border-radius:99px;background:#cbd5e1;transition:background .2s;flex:none}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:var(--ok)}.sw.on::after{transform:translateX(18px)}
+.addc{border:2px dashed #c8d4e3;border-radius:20px;display:grid;place-items:center;min-height:300px;color:var(--mute);font-weight:800;gap:6px;text-align:center;background:transparent}
+.addc:hover{border-color:var(--blue);color:var(--blue)}
+.addc b{font-size:34px;display:block}
+/* editor */
+.ed{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.ed .box{display:grid;gap:12px;align-content:start}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drop{border:2px dashed #c8d4e3;border-radius:16px;padding:18px;text-align:center;color:var(--mute);font-weight:700;background:#fafcfe}
+.drop b{color:var(--blue)}
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ph div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph div .x{position:absolute;top:5px;right:5px;width:24px;height:24px;border-radius:50%;background:rgba(6,18,42,.75);color:#fff;font-size:14px;line-height:1}
+.ph div .cv{position:absolute;left:5px;bottom:5px;background:var(--sun);font:800 10px var(--sans);padding:2px 6px;border-radius:5px}
+.dayrow{display:grid;grid-template-columns:110px 1fr 32px;gap:8px;align-items:start}
+.dayrow input,.dayrow textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-width:0;background:#fff}
+.dayrow textarea{height:44px;resize:vertical}
+.chipx{display:flex;flex-wrap:wrap;gap:6px}
+.chipx span{background:var(--bg);border-radius:99px;padding:6px 10px;font:700 12.5px var(--sans);display:flex;gap:6px;align-items:center}
+.chipx span button{color:var(--mute)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font:800 11px var(--sans);color:var(--mute);text-align:center;padding:6px 0;letter-spacing:.1em}
+.cal .c{background:#fff;border-radius:12px;min-height:104px;padding:8px;box-shadow:0 1px 0 var(--line);font-weight:800;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.cal .c.o{opacity:.35}
+.cal .c.t{outline:2px solid var(--blue)}
+.ev{background:#e6f2fb;color:var(--blue2);border-radius:8px;padding:4px 6px;font:800 11px var(--sans);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev.f{background:#fff4d6;color:#8a6200}
+/* media */
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.media figure{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--line);position:relative}
+.media img{width:100%;aspect-ratio:1;object-fit:cover}
+.media figcaption{padding:8px 10px;font:700 12px var(--sans);color:var(--mute);display:flex;justify-content:space-between;gap:6px}
+.media .ov{position:absolute;inset:0;bottom:34px;background:rgba(6,18,42,.6);display:flex;gap:6px;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.media figure:hover .ov{opacity:1}
+.media .ov button{background:#fff;border-radius:9px;padding:6px 9px;font:800 11.5px var(--sans)}
+.live{display:inline-flex;align-items:center;gap:7px;font:800 12.5px var(--sans);color:var(--ok)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(31,157,92,.5);animation:pu 1.6s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 9px rgba(31,157,92,0)}100%{box-shadow:0 0 0 0 rgba(31,157,92,0)}}
+.map{position:relative;height:250px;background:#eef4fb;border-radius:16px;overflow:hidden}
+.map .dot{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px rgba(26,138,214,.18)}
+.map .dot span{position:absolute;left:16px;top:-5px;font:800 11.5px var(--sans);white-space:nowrap;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--night);color:#fff;padding:12px 18px;border-radius:99px;font-weight:800;font-size:13.5px;z-index:300;opacity:0;transition:all .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{padding:40px;text-align:center;color:var(--mute);font-weight:700}
+.note{color:var(--mute);font-size:12.5px}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gw{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.gw .lg{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 16px var(--disp);flex:none}
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.row2,.ed{grid-template-columns:1fr}.row3{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:100;transform:translateX(-100%);transition:transform .35s}
+ .side.on{transform:none}
+ .menu{display:grid;width:42px;height:42px;border-radius:12px;background:#fff;border:1.5px solid var(--line);place-items:center}
+ .top{padding:12px 16px}.top .srch{display:none}.top h1{font-size:20px}
+ .view{padding:18px 16px 60px}
+ .kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:22px}
+ .row3,.set{grid-template-columns:1fr}
+ .login{grid-template-columns:1fr}.login .art{display:none}.login form{padding:40px 24px}
+ .g2{grid-template-columns:1fr}
+ .ph{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cal{gap:3px}.cal .c{min-height:70px;padding:5px;font-size:11px}.ev{font-size:9.5px;padding:2px 4px}
+ .kv{grid-template-columns:1fr}
+ .bars-h .r{grid-template-columns:90px 1fr 60px}
+}
+</style>
+</head>
+<body>
+<!-- LOGIN -->
+<div class="login" id="login">
+ <div class="art"><img src="img/manali.jpg" alt=""><span style="font:800 12px var(--sans);letter-spacing:.2em;color:var(--sun)">NOMADICS · ADMIN</span><h1 style="margin-top:12px">Every booking, every seat, one place.</h1><p style="color:#cfdcef;margin-top:12px;max-width:420px">Sales, payments, trips, photos and website visitors for Nomadics Trips.</p></div>
+ <form onsubmit="return false">
+  <div style="display:flex;gap:10px;align-items:center"><span class="mark">N<i>t</i></span><b class="d" style="font-size:20px">Nomadics Admin</b></div>
+  <h2 style="margin-top:20px">Welcome back</h2><p class="note" style="font-size:14px">Sign in with your mobile number. We'll send a one-time code.</p>
+  <div class="fld"><label for="lm">Mobile number</label><input id="lm" value="+91 92114 80610" readonly></div>
+  <div class="fld"><label>One-time code</label><div style="display:flex;gap:8px" id="otp">${''}</div></div>
+  <button class="btn b-pri" id="enter" style="height:50px;margin-top:6px">Sign in to dashboard</button>
+  <p class="note">Design preview by Kavimir · no real login. Click sign in to open the panel.</p>
+ </form>
+</div>
+
+<div class="app">
+ <aside class="side" id="side">
+  <div class="brand"><span class="mark">N<i>t</i></span><div><b>Nomadics</b><small>ADMIN PANEL</small></div></div>
+  <div id="navx"></div>
+  <div class="me"><span class="av" style="background:#d98a00">NT</span><div><b style="color:#fff;font-size:13.5px">Nomadics Team</b><small style="display:block;color:#7d95b8;font-size:12px">Owner · Delhi</small></div></div>
+ </aside>
+ <div class="main">
+  <div class="top"><button class="menu" id="menu" aria-label="Menu">☰</button><h1 id="vt">Dashboard</h1>
+   <label class="srch">🔎<input id="gs" placeholder="Search bookings, travellers, trips…"></label>
+   <button class="bell" aria-label="Notifications" id="bell">🔔<i></i></button>
+   <a class="btn b-ghost" href="index.html" target="_blank">View site ↗</a></div>
+  <div class="view" id="view"></div>
+ </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drw" id="drw"></aside>
+<div class="toast" id="toast"></div>
+
+<script src="trips.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const k=n=>n>=1e5?'₹'+(n/1e5).toFixed(2)+'L':inr(n);
+let _t;function toast(m){$('#toast').textContent=m;$('#toast').classList.add('on');clearTimeout(_t);_t=setTimeout(()=>$('#toast').classList.remove('on'),2200)}
+const get=key=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}};
+const wa=(ph,m)=>'https://wa.me/91'+String(ph).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(m);
+const T=id=>TRIPS.find(t=>t.id===id);
+const COL=['#1A8AD6','#d98a00','#1f9d5c','#9b59b6','#d14343','#0e6fb8','#e67e22','#16a085'];
+/* ---------- sample data (seeded) ---------- */
+let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280,pick=a=>a[Math.floor(rnd()*a.length)];
+const FN=['Aarav','Ishita','Riya','Kabir','Ananya','Vihaan','Sneha','Arjun','Meera','Rohan','Tanya','Karan','Pooja','Aditya','Nisha','Siddharth','Kritika','Harsh','Simran','Yash','Neha','Dev','Aisha','Manav'];
+const LN=['Sharma','Verma','Gupta','Singh','Malhotra','Kapoor','Arora','Mehta','Bansal','Chauhan','Jain','Saxena','Khanna','Bhatia','Sethi'];
+const CITIES=[['Delhi',52,38],['Noida',55,39],['Gurugram',50,41],['Chandigarh',48,27],['Jaipur',42,50],['Lucknow',66,46],['Dehradun',55,30],['Mumbai',30,72],['Bengaluru',42,92],['Pune',33,76]];
+const ST=['Paid in full','Seat held','Seat held','Paid in full','Balance due','Paid in full','Cancelled','Refunded'];
+const METH=['UPI','UPI','UPI','Card','Net banking','UPI','Wallet'];
+const live=TRIPS.filter(t=>t.p);
+const now=new Date();
+let BOOK=Array.from({length:46},(_,i)=>{const t=pick(live),qn=1+Math.floor(rnd()*4),st=pick(ST),tot=(t.p+pick([0,0,800,1800]))*qn,paid=st==='Paid in full'?tot:st==='Seat held'?1000*qn:st==='Balance due'?1000*qn:st==='Refunded'?0:1000*qn;
+ const d=new Date(now-rnd()*1000*3600*24*40);const n=pick(FN)+' '+pick(LN);
+ return{ref:'NT-'+(48210-i*37),pid:'pay_'+Math.floor(rnd()*1e10).toString(36).toUpperCase(),t:+d,name:n,phone:'9'+Math.floor(100000000+rnd()*899999999),email:n.split(' ')[0].toLowerCase()+'@gmail.com',trip:t.id,tripN:t.n,dep:'Fri '+[4,11,18,25][Math.floor(rnd()*4)]+' Dec',from:pick(['Delhi','Delhi','Chandigarh']),share:pick(['Quad','Triple','Double']),qn,paid,total:tot,method:pick(METH),status:st,sample:true}});
+const REAL=get('nt_bookings').map(b=>({...b,real:true}));
+BOOK=[...REAL,...BOOK];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SALES=[3.1,2.6,3.8,4.4,6.2,5.1,3.0,3.4,4.9,7.8,6.6,8.9].map(v=>v*1e5);/* sample, last = Dec so far */
+const TRIPSTATE=TRIPS.map((t,i)=>({...t,live:t.id!=='rishikesh',bookings:Math.floor(12+rnd()*60),rev:Math.floor((t.p||25000)*(12+rnd()*50))}));
+let VIS=Array.from({length:38},(_,i)=>{const c=pick(CITIES),pages=pick([['Home'],['Home','Trips'],['Home','Trips','Manali × Kasol'],['Instagram → Manali × Jibhi','Checkout'],['Home','Trips','Chopta','Checkout'],['Trips','Triund'],['Home','About','Contact']]);const lead=rnd()<.28;
+ return{t:+now-Math.floor(rnd()*1000*3600*30),city:c[0],dev:pick(['Mobile','Mobile','Mobile','Desktop']),src:pick(['Instagram','Instagram','Google','Direct','WhatsApp link','Facebook']),pages,dur:Math.floor(20+rnd()*600),name:lead?pick(FN)+' '+pick(LN):'',phone:lead?'9'+Math.floor(100000000+rnd()*899999999):'',stage:pages.includes('Checkout')?'Left at checkout':lead?'Enquiry':'Browsing'}}).sort((a,b)=>b.t-a.t);
+const realVis=get('nt_visits').slice(0,20).map(v=>({t:v.t,city:'This browser',dev:v.dev,src:v.ref==='direct'?'Direct':v.ref,pages:[v.page+(v.trip?' · '+v.trip:'')],dur:0,name:'',phone:'',stage:'Browsing',real:true}));
+VIS=[...realVis,...VIS];
+const LEADS=[...get('nt_leads').map(l=>({...l,real:true})),...Array.from({length:9},()=>({t:+now-Math.floor(rnd()*1000*3600*72),name:pick(FN)+' '+pick(LN),phone:'9'+Math.floor(100000000+rnd()*899999999),kind:pick(['A trip for me','College batch','Corporate offsite','Private group']),trip:pick(live).n,size:pick(['1','2–5','16–40','40+']),msg:pick(['Need details for 2nd week Jan','Budget 6k per person','Is it girls-only?','Can we pay in two parts?',''])}))];
+const COUP=[{c:'NOMAD200',d:'₹200 off per person',u:41,on:true},{c:'XMAS10',d:'10% off Christmas batches',u:17,on:true},{c:'GIRLSTRIP',d:'₹300 off girls-only batches',u:9,on:false}];
+/* ---------- nav ---------- */
+const NAV=[['Overview',[['dash','📊','Dashboard'],['book','🧾','Bookings',BOOK.filter(b=>b.real).length||''],['pay','💳','Payments']]],['Trips',[['trips','🏔️','Trips & packages'],['deps','🗓️','Departures'],['media','🖼️','Photos & media'],['site','🧩','Website content']]],['People',[['vis','👀','Visitors & leads',VIS.filter(v=>v.stage==='Left at checkout').length],['cust','👥','Customers'],['rev','⭐','Reviews']]],['Grow',[['coup','🏷️','Coupons & offers'],['rep','📈','Reports'],['set','⚙️','Settings']]]];
+$('#navx').innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,ic,n,b])=>`<button data-v="${id}"><span class="ic">${ic}</span>${n}${b?`<span class="bd">${b}</span>`:''}</button>`).join('')).join('');
+$('#otp').innerHTML=[1,2,3,4,5,6].map(i=>`<input maxlength="1" value="${'482915'[i-1]}" style="width:46px;text-align:center;height:50px;border:1.5px solid var(--line);border-radius:12px;font:800 20px var(--disp)" aria-label="Digit ${i}">`).join('');
+$('#enter').onclick=()=>{$('#login').classList.add('off');sessionStorage.setItem('nt_admin','1')};
+if(sessionStorage.getItem('nt_admin'))$('#login').classList.add('off');
+$('#menu').onclick=()=>$('#side').classList.toggle('on');
+$('#navx').onclick=e=>{const b=e.target.closest('[data-v]');if(b){go(b.dataset.v);$('#side').classList.remove('on')}};
+$('#bell').onclick=()=>toast(`${BOOK.filter(b=>b.real).length||3} new bookings · ${VIS.filter(v=>v.stage==='Left at checkout').length} people left at checkout`);
+$('#gs').oninput=e=>{if(e.target.value.length>1){go('book');setTimeout(()=>{$('#q')&&($('#q').value=e.target.value,$('#q').dispatchEvent(new Event('input')))},0)}};
+const DEMO=`<div class="demo">🎨 Design preview · sample data, plus any bookings, enquiries and visits you made on the <a href="index.html" target="_blank">demo site</a> in this browser (tagged NEW). Nothing here is connected yet.</div>`;
+function go(v){$$('#navx button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const f=V[v];$('#vt').textContent=f.t;$('#view').innerHTML=DEMO+f.h();f.js&&f.js();scrollTo(0,0);history.replaceState(null,'','#'+v)}
+const pillS=s=>`<span class="pill ${s==='Paid in full'?'p-ok':s==='Seat held'?'p-blue':s==='Balance due'?'p-hold':s==='Refunded'?'p-grey':'p-bad'}">${s}</span>`;
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const av=(n,i=0)=>`<span class="av" style="background:${COL[(n.charCodeAt(0)+i)%COL.length]}">${n.split(' ').map(x=>x[0]).join('').slice(0,2)}</span>`;
+function openD(html,wide){$('#drw').innerHTML=html;$('#drw').classList.toggle('wide',!!wide);$('#drw').classList.add('on');$('#scrim').classList.add('on');$('#drw').scrollTop=0}
+function closeD(){$('#drw').classList.remove('on');$('#scrim').classList.remove('on')}
+$('#scrim').onclick=closeD;addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeD();const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast)});
+
+/* ---------- chart ---------- */
+function barChart(el,vals,labels,fmtv){const W=700,H=230,max=Math.max(...vals)*1.15,bw=W/vals.length;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H+24}" preserveAspectRatio="none">${[0,.25,.5,.75,1].map(g=>`<line x1="0" x2="${W}" y1="${H-g*H}" y2="${H-g*H}" stroke="#E3E9F1" stroke-dasharray="${g?'4 5':''}"/>`).join('')}
+ ${vals.map((v,i)=>{const h=v/max*H;return `<rect data-i="${i}" x="${i*bw+bw*.2}" y="${H-h}" width="${bw*.6}" height="${h}" rx="6" fill="${i===vals.length-1?'#FFC72C':'#1A8AD6'}" opacity="${i===vals.length-1?1:.85}"><animate attributeName="height" from="0" to="${h}" dur=".6s" fill="freeze"/><animate attributeName="y" from="${H}" to="${H-h}" dur=".6s" fill="freeze"/></rect><text x="${i*bw+bw/2}" y="${H+18}" text-anchor="middle" font-size="12" font-weight="700" fill="#64748B" font-family="Manrope">${labels[i]}</text>`}).join('')}</svg><div class="tip"></div>`;
+ const tip=el.querySelector('.tip');el.querySelectorAll('rect').forEach(r=>{r.onmouseenter=()=>{const i=+r.dataset.i,bb=r.getBoundingClientRect(),eb=el.getBoundingClientRect();tip.textContent=labels[i]+': '+fmtv(vals[i]);tip.style.left=(bb.left-eb.left+bb.width/2)+'px';tip.style.top=(bb.top-eb.top)+'px';tip.style.opacity=1};r.onmouseleave=()=>tip.style.opacity=0})}
+
+/* ---------- views ---------- */
+const V={};
+V.dash={t:'Dashboard',h:()=>{const mtd=SALES[11],paidB=BOOK.filter(b=>b.status!=='Cancelled'&&b.status!=='Refunded');
+ return `<div class="kpis">
+ <div class="kpi hero"><small>SALES · DECEMBER</small><b>${k(mtd)}</b><div class="dl" style="color:var(--sun)">▲ 34% vs Nov</div></div>
+ <div class="kpi"><small>BOOKINGS · 30 DAYS</small><b>${paidB.length}</b><div class="dl up">▲ 12%</div></div>
+ <div class="kpi"><small>SEATS SOLD</small><b>${paidB.reduce((s,b)=>s+b.qn,0)}</b><div class="dl up">▲ 18%</div></div>
+ <div class="kpi"><small>BALANCE TO COLLECT</small><b>${k(BOOK.filter(b=>b.status==='Seat held'||b.status==='Balance due').reduce((s,b)=>s+(b.total-b.paid),0))}</b><div class="dl" style="color:var(--warn)">${BOOK.filter(b=>b.status==='Balance due').length} overdue</div></div>
+ <div class="kpi"><small>WEBSITE VISITORS · TODAY</small><b>1,284</b><div class="dl up">▲ 3.1% convert</div></div></div>
+ <div class="row2"><div class="box"><div class="bh"><h3>Monthly sales · 2026</h3><div class="seg" id="cs"><button class="on" data-m="s">Sales</button><button data-m="b">Bookings</button><button data-m="v">Visitors</button></div></div><div class="chart" id="ch"></div><p class="note" style="margin-top:6px">Sample figures. December is month-to-date.</p></div>
+ <div class="box"><div class="bh"><h3>Next departures</h3><button class="btn b-ghost" data-go="deps">Calendar</button></div>${live.slice(0,5).map((t,i)=>{const sold=[22,26,14,28,9][i],cap=30;return `<div class="dep"><div class="dt">FRI<b>${[4,4,11,11,18][i]}</b>DEC</div><div><b>${t.n}</b><div class="note">${sold}/${cap} seats · ${t.from}</div><div class="fill"><i style="width:${sold/cap*100}%"></i></div></div><span class="pill ${cap-sold<6?'p-hold':'p-ok'}">${cap-sold} left</span></div>`}).join('')}</div></div>
+ <div class="row3"><div class="box"><div class="bh"><h3>Revenue by trip</h3></div><div class="bars-h">${[...TRIPSTATE].sort((a,b)=>b.rev-a.rev).slice(0,6).map((t,i,a)=>`<div class="r"><span>${t.short}</span><div class="tr"><i style="width:${t.rev/a[0].rev*100}%;background:${COL[i]}"></i></div><b>${k(t.rev)}</b></div>`).join('')}</div></div>
+ <div class="box"><div class="bh"><h3>Payments by method</h3></div><div class="bars-h">${[['UPI',68],['Cards',17],['Net banking',9],['Wallets',6]].map(([n,p],i)=>`<div class="r"><span>${n}</span><div class="tr"><i style="width:${p}%;background:${COL[i]}"></i></div><b>${p}%</b></div>`).join('')}</div><p class="note" style="margin-top:14px">Next payout to bank: <b>${inr(186400)}</b> on Wed</p></div>
+ <div class="box"><div class="bh"><h3>Right now on the site</h3><span class="live"><i></i>23 live</span></div>${VIS.slice(0,5).map(v=>`<div class="dep" style="grid-template-columns:auto 1fr auto"><span style="font-size:20px">${v.dev==='Mobile'?'📱':'💻'}</span><div><b>${v.city}</b><div class="note">${v.pages[v.pages.length-1]} · via ${v.src}</div></div><span class="note">${ago(v.t)}</span></div>`).join('')}<button class="btn b-ghost" style="width:100%;margin-top:10px" data-go="vis">See all visitors & leads</button></div></div>
+ <div class="box" style="margin-top:16px"><div class="bh"><h3>Latest bookings</h3><button class="btn b-ghost" data-go="book">All bookings</button></div>${table(BOOK.slice(0,6))}</div>`},
+ js:()=>{const draw=m=>barChart($('#ch'),m==='s'?SALES:m==='b'?SALES.map(v=>Math.round(v/5600)):SALES.map(v=>Math.round(v/62)),MONTHS,m==='s'?k:x=>x.toLocaleString('en-IN'));draw('s');
+  $('#cs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#cs button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.m)};bindRows()}};
+function table(L){return `<div class="tw"><table><thead><tr><th>Booking</th><th>Traveller</th><th>Trip</th><th>Departure</th><th>Seats</th><th>Paid / total</th><th>Method</th><th>Status</th><th></th></tr></thead><tbody>${L.map(b=>`<tr class="cl" data-ref="${b.ref}"><td><b>${b.ref}</b>${b.real?'<span class="new">NEW</span>':''}<div class="note">${ago(b.t)}</div></td><td><div class="who">${av(b.name)}<div><b>${b.name}</b><small>${b.phone}</small></div></div></td><td>${b.tripN}</td><td>${b.dep} · ${b.from}</td><td>${b.qn}</td><td><b>${inr(b.paid)}</b><div class="note">of ${b.total?inr(b.total):'quote'}</div></td><td>${b.method}</td><td>${pillS(b.status)}</td><td><div class="ia"><a class="ib" title="WhatsApp" href="${wa(b.phone,`Hi ${b.name.split(' ')[0]}! This is Nomadics Trips about your ${b.tripN} booking ${b.ref}.`)}" target="_blank" onclick="event.stopPropagation()">💬</a><a class="ib" title="Call" href="tel:${b.phone}" onclick="event.stopPropagation()">📞</a></div></td></tr>`).join('')||'<tr><td colspan="9" class="empty">No bookings match.</td></tr>'}</tbody></table></div>`}
+function bindRows(){$$('tr[data-ref]').forEach(r=>r.onclick=()=>bookD(BOOK.find(b=>b.ref===r.dataset.ref)));$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+function bookD(b){const bal=b.total?b.total-b.paid:0;openD(`<div class="dh"><div><h3>${b.ref}</h3><span class="note">${new Date(b.t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</span></div><div style="display:flex;gap:8px;align-items:center">${pillS(b.status)}<button class="ib" data-close aria-label="Close">✕</button></div></div>
+ <div class="db"><div class="box" style="display:flex;gap:14px;align-items:center"><img src="img/${T(b.trip).img[0]}.jpg" alt="" style="width:86px;height:86px;border-radius:14px;object-fit:cover"><div><b class="d" style="font-size:19px">${b.tripN}</b><div class="note">${b.dep} · 9 PM · pickup ${b.from} · ${b.share} sharing</div></div></div>
+ <div class="kv"><div><small>Traveller</small><b>${b.name}</b></div><div><small>Phone</small><b>${b.phone}</b></div><div><small>Email</small><b>${b.email}</b></div><div><small>Seats</small><b>${b.qn}</b></div><div><small>Paid</small><b>${inr(b.paid)} · ${b.method}</b></div><div><small>Balance</small><b style="color:${bal>0?'var(--warn)':'var(--ok)'}">${inr(Math.max(0,bal))}</b></div><div><small>Payment ID</small><b>${b.pid}</b></div><div><small>Trip total</small><b>${b.total?inr(b.total):'Quote'}</b></div></div>
+ <b class="d">Payment timeline</b><div class="tl"><div><b>Booking created on website</b><span>${ago(b.t)}</span></div><div><b>${inr(b.paid)} received by ${b.method}</b><span>${ago(b.t)}</span></div>${bal>0?`<div class="p"><b>Balance ${inr(bal)} due before departure</b><span>pending</span></div>`:'<div><b>Paid in full</b><span>✓</span></div>'}<div class="p"><b>Added to the ${b.tripN.split(' ')[0]} WhatsApp group</b><span>auto</span></div></div>
+ <b class="d">Actions</b><div class="acts">${bal>0?`<button class="btn b-sun" data-toast="Payment link for ${inr(bal)} sent on WhatsApp">Send payment link · ${inr(bal)}</button><button class="btn b-ghost" data-toast="Marked as paid in cash">Mark balance paid</button>`:''}<a class="btn b-wa" href="${wa(b.phone,`Hi ${b.name.split(' ')[0]}! Your Nomadics booking ${b.ref} is confirmed.`)}" target="_blank">WhatsApp</a><button class="btn b-ghost" data-toast="Invoice PDF downloaded">Invoice PDF</button><button class="btn b-ghost" data-toast="Moved to another Friday">Change date</button><button class="btn b-red" data-toast="Refund of ${inr(b.paid)} started to ${b.method}">Cancel & refund</button></div>
+ <div class="fld"><label>Internal note</label><textarea placeholder="e.g. vegetarian, wants window seat"></textarea></div></div>`)}
+V.book={t:'Bookings',h:()=>`<div class="tools"><input id="q" placeholder="Search name, phone, booking ID" style="flex:1;min-width:200px"><select id="ft"><option value="">All trips</option>${live.map(t=>`<option value="${t.id}">${t.n}</option>`).join('')}</select><select id="fs"><option value="">All statuses</option>${['Paid in full','Seat held','Balance due','Cancelled','Refunded'].map(s=>`<option>${s}</option>`).join('')}</select><button class="btn b-ghost" data-toast="Bookings.csv exported">⬇ Export CSV</button><button class="btn b-pri" id="addB">+ Manual booking</button></div><div id="bt"></div>`,
+ js:()=>{const r=()=>{const q=$('#q').value.toLowerCase(),t=$('#ft').value,s=$('#fs').value;$('#bt').innerHTML=table(BOOK.filter(b=>(!q||(b.name+b.phone+b.ref).toLowerCase().includes(q))&&(!t||b.trip===t)&&(!s||b.status===s)));bindRows()};r();$('#q').oninput=r;$('#ft').onchange=r;$('#fs').onchange=r;
+  $('#addB').onclick=()=>openD(`<div class="dh"><h3>Manual booking</h3><button class="ib" data-close>✕</button></div><div class="db"><p class="note">For bookings taken on call or WhatsApp. Sends a payment link to the traveller.</p><div class="g2"><div class="fld"><label>Name</label><input></div><div class="fld"><label>Phone</label><input></div><div class="fld"><label>Trip</label><select>${live.map(t=>`<option>${t.n}</option>`).join('')}</select></div><div class="fld"><label>Friday</label><select><option>4 Dec</option><option>11 Dec</option><option>18 Dec</option></select></div><div class="fld"><label>Seats</label><input value="1"></div><div class="fld"><label>Amount to collect</label><input value="₹1,000"></div></div><button class="btn b-pri" data-toast="Booking created · payment link sent on WhatsApp">Create & send payment link</button></div>`)}};
+V.pay={t:'Payments',h:()=>{const rec=BOOK.reduce((s,b)=>s+b.paid,0),due=BOOK.filter(b=>b.status==='Seat held'||b.status==='Balance due').reduce((s,b)=>s+(b.total-b.paid),0);
+ return `<div class="kpis"><div class="kpi hero"><small>RECEIVED ONLINE · 30 DAYS</small><b>${k(rec)}</b><div class="dl" style="color:var(--sun)">${BOOK.length} payments</div></div><div class="kpi"><small>BALANCE TO COLLECT</small><b>${k(due)}</b></div><div class="kpi"><small>SETTLED TO BANK</small><b>${k(rec*.82)}</b></div><div class="kpi"><small>NEXT PAYOUT</small><b>${inr(186400)}</b><div class="dl note">Wed · HDFC ••4821</div></div><div class="kpi"><small>REFUNDS</small><b>${inr(BOOK.filter(b=>b.status==='Refunded').length*2000)}</b></div></div>
+ <div class="row2"><div class="box"><div class="bh"><h3>Transactions</h3><button class="btn b-ghost" data-toast="Statement downloaded">⬇ Statement</button></div><div class="tw" style="box-shadow:none"><table><thead><tr><th>Payment ID</th><th>From</th><th>Amount</th><th>Method</th><th>Time</th><th>Status</th></tr></thead><tbody>${BOOK.slice(0,12).map(b=>`<tr><td><b>${b.pid}</b>${b.real?'<span class="new">NEW</span>':''}</td><td>${b.name}</td><td><b>${inr(b.paid)}</b></td><td>${b.method}</td><td>${ago(b.t)}</td><td>${b.status==='Refunded'?'<span class="pill p-grey">Refunded</span>':'<span class="pill p-ok">Captured</span>'}</td></tr>`).join('')}</tbody></table></div></div>
+ <div style="display:grid;gap:16px;align-content:start"><div class="box"><div class="bh"><h3>Payment gateway</h3><span class="pill p-hold">Not connected</span></div><div class="gw"><span class="lg" style="background:#0c2451">R</span><div style="flex:1"><b>Razorpay</b><div class="note">UPI, cards, net banking, wallets, EMI · 2% per payment</div></div><button class="btn b-pri" data-toast="Opens Razorpay sign-up / KYC">Connect</button></div><div class="gw" style="margin-top:10px"><span class="lg" style="background:#5f259f">Pe</span><div style="flex:1"><b>PhonePe PG</b><div class="note">Alternative gateway</div></div><button class="btn b-ghost" data-toast="Opens PhonePe business sign-up">Connect</button></div><p class="note" style="margin-top:10px">Money from website bookings goes straight to your bank account (T+2 days).</p></div>
+ <div class="box"><div class="bh"><h3>Create payment link</h3></div><div class="g2"><div class="fld"><label>Amount</label><input id="plA" value="5000"></div><div class="fld"><label>Customer phone</label><input id="plP" placeholder="98xxxxxxxx"></div></div><div class="fld" style="margin-top:10px"><label>For</label><input id="plF" value="Balance for Manali × Kasol"></div><button class="btn b-sun" style="width:100%;margin-top:12px" id="plGo">Create & share on WhatsApp</button></div></div></div>`},
+ js:()=>{$('#plGo').onclick=()=>{const p=$('#plP').value;if(!/\d{10}/.test(p.replace(/\D/g,''))){toast('Add a 10-digit phone');return}window.open(wa(p,`Hi! Here is your secure Nomadics payment link for ${$('#plF').value}: ₹${$('#plA').value}\nhttps://rzp.io/l/nomadics-demo`),'_blank')}}};
+V.trips={t:'Trips & packages',h:()=>`<div class="tools"><input id="tq" placeholder="Search trips" style="flex:1;min-width:200px"><select><option>All regions</option><option>Himachal</option><option>Uttarakhand</option><option>Rajasthan</option><option>Ladakh</option></select><button class="btn b-pri" id="newT">+ New trip / package</button></div><div class="tg" id="tg"></div>`,
+ js:()=>{const r=()=>{const q=($('#tq').value||'').toLowerCase();$('#tg').innerHTML=`<button class="addc" id="newT2"><div><b>+</b>Add a new trip<div class="note">Photos, itinerary, price, dates</div></div></button>`+TRIPSTATE.filter(t=>t.n.toLowerCase().includes(q)).map(t=>`<div class="tc"><div class="im"><img src="img/${t.img[0]}.jpg" alt=""><span class="pill ${t.live?'p-ok':'p-grey'}">${t.live?'Live':'Draft'}</span></div><div class="bd2"><h4>${t.n}</h4><div class="mt"><span>${t.region} · ${t.d}</span><span>${t.p?inr(t.p):'On request'}</span></div><div class="mt"><span>${t.bookings} bookings</span><span>${k(t.rev)} revenue</span></div>
+  <div class="ft"><button class="btn b-ghost" style="flex:1" data-ed="${t.id}">✏️ Edit</button><button class="sw ${t.live?'on':''}" data-sw="${t.id}" aria-label="Live on website"></button><button class="ib" data-del="${t.id}" title="Delete">🗑️</button></div></div></div>`).join('');
+  $('#newT2').onclick=()=>editor();$$('[data-ed]').forEach(b=>b.onclick=()=>editor(T(b.dataset.ed)));
+  $$('[data-sw]').forEach(b=>b.onclick=()=>{const t=TRIPSTATE.find(x=>x.id===b.dataset.sw);t.live=!t.live;toast(t.n+(t.live?' is live on the website':' hidden from the website'));r()});
+  $$('[data-del]').forEach(b=>b.onclick=()=>{const i=TRIPSTATE.findIndex(x=>x.id===b.dataset.del);if(confirm('Delete '+TRIPSTATE[i].n+'? (demo)')){TRIPSTATE.splice(i,1);toast('Trip removed');r()}})};
+  r();$('#tq').oninput=r;$('#newT').onclick=()=>editor()}};
+function editor(t){const n=!t;t=t||{n:'',region:'Himachal',d:'2N / 3D',p:'',was:'',img:[],it:[['Friday night','Overnight Volvo from Delhi'],['Day 1',''],['Day 2','']],tags:['weekend'],from:'Delhi'};let imgs=[...t.img],days=t.it.map(x=>[...x]),tags=[...t.tags];
+ const draw=()=>{$('#phx').innerHTML=imgs.map((k,i)=>`<div><img src="img/${k}.jpg" alt="">${i?'':'<span class="cv">COVER</span>'}<button class="x" data-rm="${i}" aria-label="Remove photo">×</button></div>`).join('');
+  $('#dyx').innerHTML=days.map((d,i)=>`<div class="dayrow"><input value="${d[0]}" aria-label="Day title"><textarea aria-label="Day plan">${d[1]}</textarea><button class="ib" data-dd="${i}" aria-label="Remove day">✕</button></div>`).join('');
+  $('#tgx').innerHTML=tags.map((g,i)=>`<span>${g}<button data-tr="${i}">×</button></span>`).join('');
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{imgs.splice(+b.dataset.rm,1);draw()});$$('[data-dd]').forEach(b=>b.onclick=()=>{days.splice(+b.dataset.dd,1);draw()});$$('[data-tr]').forEach(b=>b.onclick=()=>{tags.splice(+b.dataset.tr,1);draw()})};
+ openD(`<div class="dh"><div><h3>${n?'New trip / package':'Edit · '+t.n}</h3><span class="note">Changes go live on the website when you publish</span></div><div style="display:flex;gap:8px"><button class="btn b-ghost" data-toast="Saved as draft">Save draft</button><button class="btn b-pri" id="pub">Publish</button><button class="ib" data-close>✕</button></div></div>
+ <div class="db"><div class="ed"><div class="box"><b class="d">Basics</b><div class="fld"><label>Trip name</label><input id="tn" value="${t.n}" placeholder="e.g. Kasol × Kheerganga"></div>
+  <div class="g2"><div class="fld"><label>Region</label><select>${['Himachal','Uttarakhand','Rajasthan','Ladakh','Kashmir','North-East'].map(r=>`<option ${r===t.region?'selected':''}>${r}</option>`).join('')}</select></div><div class="fld"><label>Duration</label><input value="${t.d}"></div><div class="fld"><label>Price per person</label><input value="${t.p||''}" placeholder="4999"></div><div class="fld"><label>Old price (struck out)</label><input value="${t.was||''}" placeholder="7000"></div><div class="fld"><label>Seat hold amount</label><input value="1000"></div><div class="fld"><label>Pickup</label><input value="${t.from}"></div></div>
+  <div class="fld"><label>Short description</label><textarea>${t.hook||''}</textarea></div>
+  <b class="d">Tags</b><div class="chipx" id="tgx"></div><select id="addTag" style="height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px"><option value="">+ Add tag</option><option>weekend</option><option>long</option><option>trek</option><option>snow</option><option>girls</option><option>xmas</option></select>
+  <b class="d" style="margin-top:6px">Day-wise itinerary</b><div id="dyx" style="display:grid;gap:8px"></div><button class="btn b-ghost" id="addDay">+ Add day</button></div>
+  <div style="display:grid;gap:16px;align-content:start"><div class="box"><b class="d">Photos</b><div class="drop">📷 Drag photos here or <b>browse</b><div class="note">JPG / PNG · first photo is the cover · drag to reorder</div></div><div class="ph" id="phx"></div><select id="addImg" style="height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px"><option value="">+ Add from media library</option>${['manali','jibhi','kasol','chopta','triund','chakrata','udaipur','zanskar','pangong','solang','bonfire','camp-night','road','flags','real-snow-group','real-lake-group'].map(x=>`<option>${x}</option>`).join('')}</select></div>
+  <div class="box"><b class="d">Departures</b>${['Fri 4 Dec','Fri 11 Dec','Fri 18 Dec','Fri 25 Dec'].map((d,i)=>`<div class="dep" style="grid-template-columns:1fr auto auto"><b>${d}</b><span class="note">${[22,14,9,0][i]}/30 seats</span><button class="sw ${i<3?'on':''}" onclick="this.classList.toggle('on')" aria-label="Open for booking"></button></div>`).join('')}<button class="btn b-ghost" data-toast="Departure added">+ Add departure date</button></div>
+  <div class="box"><b class="d">Inclusions</b><div class="chipx">${['Volvo / tempo traveller','Stays','Breakfast & dinner','Trip captain','Bonfire'].map(x=>`<span>✓ ${x}<button>×</button></span>`).join('')}</div><input placeholder="+ Add inclusion" style="height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px"></div></div></div></div>`,true);
+ draw();$('#addDay').onclick=()=>{days.push(['Day '+days.length,'']);draw()};$('#addImg').onchange=e=>{if(e.target.value){imgs.push(e.target.value);e.target.value='';draw()}};$('#addTag').onchange=e=>{if(e.target.value&&!tags.includes(e.target.value)){tags.push(e.target.value);draw()}e.target.value=''};
+ $('.drop').onclick=()=>toast('Opens your photo picker');
+ $('#pub').onclick=()=>{toast(($('#tn').value||'Trip')+' published on the website');closeD()}}
+V.deps={t:'Departures',h:()=>{const y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();let cells='';
+ for(let i=0;i<42;i++){const d=i-start+1,inM=d>=1&&d<=days,dt=new Date(y,m,d),fri=dt.getDay()===5;cells+=`<div class="c ${inM?'':'o'} ${inM&&d===now.getDate()?'t':''}">${dt.getDate()}${inM&&fri?live.slice((d%3),(d%3)+3).map((t,j)=>`<button class="ev ${j===1?'f':''}" data-dep="${t.id}|${d}">${t.short} · ${[22,28,14][j]}/30</button>`).join(''):''}${inM&&(d===15||d===26)?'<span class="ev f">Xmas batch</span>':''}</div>`;if(i>=34&&d>=days)break}
+ return `<div class="bh"><h3 class="d" style="font-size:22px">${first.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</h3><div style="display:flex;gap:8px"><button class="btn b-ghost">‹</button><button class="btn b-ghost">›</button><button class="btn b-pri" data-toast="Departure added">+ Add departure</button></div></div><div class="cal">${['MON','TUE','WED','THU','FRI','SAT','SUN'].map(d=>`<div class="h">${d}</div>`).join('')}${cells}</div><p class="note" style="margin-top:10px">Tap a departure to see the traveller list (manifest), seats and the trip captain.</p>`},
+ js:()=>$$('[data-dep]').forEach(b=>b.onclick=()=>{const[id,d]=b.dataset.dep.split('|'),t=T(id),L=BOOK.filter(x=>x.trip===id).slice(0,8);openD(`<div class="dh"><div><h3>${t.n}</h3><span class="note">Fri ${d} · 9 PM · ${t.from}</span></div><button class="ib" data-close>✕</button></div><div class="db"><div class="kv"><div><small>Seats sold</small><b>22 / 30</b></div><div><small>Trip captain</small><b>Harman</b></div><div><small>Vehicle</small><b>Volvo · DL 1P xxxx</b></div><div><small>Collected</small><b>${k(L.reduce((s,b)=>s+b.paid,0))}</b></div></div><b class="d">Manifest</b><div class="tw"><table style="min-width:0"><tbody>${L.map(b=>`<tr><td><div class="who">${av(b.name)}<div><b>${b.name}</b><small>${b.phone}</small></div></div></td><td>${b.qn} seat${b.qn>1?'s':''}</td><td>${pillS(b.status)}</td></tr>`).join('')||'<tr><td class="empty">No travellers yet</td></tr>'}</tbody></table></div><div class="acts"><button class="btn b-wa" data-toast="Message sent to all travellers on this departure">Message all on WhatsApp</button><button class="btn b-ghost" data-toast="Manifest PDF downloaded">⬇ Manifest PDF</button><button class="btn b-ghost" data-toast="Seat limit updated">Change seat limit</button></div></div>`)})};
+V.media={t:'Photos & media',h:()=>`<div class="tools"><div class="drop" style="flex:1">📤 Drop new photos or videos here, or <b>browse</b> · they can be used on any trip or page</div></div><div class="tools"><div class="seg"><button class="on">All</button><button>Trip photos</button><button>Traveller photos</button><button>Videos</button></div></div>
+ <div class="media">${['media/ridge-poster|Home hero video','media/pangong-poster|Ladakh film','media/camp-night-poster|Night film'].map(x=>{const[s,c]=x.split('|');return `<figure><img src="${s}.jpg" alt=""><div class="ov"><button data-toast="Replace video">Replace</button></div><figcaption><span>🎬 ${c}</span></figcaption></figure>`}).join('')}${['manali','manali-2','solang','sissu','jibhi','jibhi-2','jibhi-3','kasol','kasol-2','kasol-3','chopta','chopta-2','chopta-3','triund','triund-2','mcleod','chakrata','chakrata-2','udaipur','udaipur-2','zanskar','zanskar-2','pangong','rishikesh','bonfire','camp-night','road','flags','real-snow-group','real-lake-group','real-ridge-group','real-solo-pangong','real-bus','real-team'].map(m=>`<figure><img src="img/${m}.jpg" alt="" loading="lazy"><div class="ov"><button data-toast="Choose a new photo to replace ${m}">Replace</button><button data-toast="${m} deleted">Delete</button></div><figcaption><span>${m}</span><span>${m.startsWith('real')?'IG':'1.6k'}</span></figcaption></figure>`).join('')}</div>`};
+V.site={t:'Website content',h:()=>`<div class="row2" style="margin-top:0"><div style="display:grid;gap:16px;align-content:start">
+ <div class="box"><div class="bh"><h3>Home page hero</h3><a class="btn b-ghost" href="index.html" target="_blank">Preview ↗</a></div><div style="display:grid;grid-template-columns:200px 1fr;gap:14px"><img src="media/ridge-poster.jpg" alt="" style="border-radius:12px;aspect-ratio:16/10;object-fit:cover"><div style="display:grid;gap:10px"><div class="fld"><label>Headline</label><input value="Come as strangers. Leave with stories."></div><div class="fld"><label>Sub-line</label><input value="Group trips to the mountains for 20–30 like-minded people…"></div><button class="btn b-ghost" data-toast="Choose a new hero video">Replace hero video</button></div></div></div>
+ <div class="box"><div class="bh"><h3>Offer ticker</h3><button class="btn b-ghost" data-toast="Offer added">+ Add</button></div><div class="chipx">${['Christmas & New Year departures · 15–31 Dec','Manali × Jibhi · 2N/3D from ₹4,999','Book with just ₹1,000','Girls-only strangers trips'].map(x=>`<span>${x}<button>×</button></span>`).join('')}</div></div>
+ <div class="box"><div class="bh"><h3>Featured on home page</h3></div><div class="chipx">${['Manali × Jibhi','Manali × Kasol','Chopta','Triund'].map(x=>`<span>⭐ ${x}<button>×</button></span>`).join('')}</div></div></div>
+ <div style="display:grid;gap:16px;align-content:start"><div class="box"><div class="bh"><h3>Pages</h3></div>${[['Home','index.html','Today'],['Trips','trips.html','2 d ago'],['About','about.html','1 w ago'],['Contact & FAQ','contact.html','1 w ago']].map(([n,h,u])=>`<div class="dep" style="grid-template-columns:1fr auto auto"><b>${n}</b><span class="note">edited ${u}</span><a class="btn b-ghost" href="${h}" target="_blank">Edit</a></div>`).join('')}</div>
+ <div class="box"><div class="bh"><h3>Announcement bar</h3><button class="sw on" onclick="this.classList.toggle('on')"></button></div><div class="fld"><input value="Christmas & New Year batches: 15–31 Dec · book with ₹1,000"></div></div>
+ <div class="box"><div class="bh"><h3>FAQ & policies</h3><button class="btn b-ghost" data-toast="FAQ editor">Edit</button></div><p class="note">6 questions · cancellation policy · terms</p></div></div></div>`};
+V.vis={t:'Visitors & leads',h:()=>{const ab=VIS.filter(v=>v.stage==='Left at checkout');
+ return `<div class="kpis"><div class="kpi hero"><small>LIVE NOW</small><b>23</b><div class="dl" style="color:var(--sun)"><span class="live" style="color:var(--sun)"><i></i>on the site</span></div></div><div class="kpi"><small>VISITORS · TODAY</small><b>1,284</b></div><div class="kpi"><small>LEFT AT CHECKOUT</small><b>${ab.length}</b><div class="dl" style="color:var(--warn)">contact them ↓</div></div><div class="kpi"><small>ENQUIRIES</small><b>${LEADS.length}</b></div><div class="kpi"><small>TOP SOURCE</small><b>Instagram</b><div class="dl note">61% of visits</div></div></div>
+ <div class="row2"><div class="box"><div class="bh"><h3>Hot leads · follow up today</h3><span class="note">People who left a number</span></div>${[...ab.filter(v=>v.phone),...LEADS].slice(0,8).map(l=>`<div class="dep" style="grid-template-columns:auto 1fr auto">${av(l.name||'V')}<div><b>${l.name}</b>${l.real?'<span class="new">NEW</span>':''}<div class="note">${l.stage||l.kind} · ${l.trip||l.pages?.slice(-2,-1)[0]||''}${l.size?' · group '+l.size:''}${l.msg?' · “'+l.msg+'”':''}</div></div><div class="ia"><a class="ib" href="${wa(l.phone,`Hi ${(l.name||'').split(' ')[0]}! This is Nomadics Trips. You were checking ${l.trip||'our trips'} on our website. Can I help you book?`)}" target="_blank" title="WhatsApp">💬</a><a class="ib" href="tel:${l.phone}" title="Call">📞</a></div></div>`).join('')}</div>
+ <div class="box"><div class="bh"><h3>Where visitors are from</h3></div><div class="map">${CITIES.map(c=>`<span class="dot" style="left:${c[1]}%;top:${c[2]}%"><span>${c[0]}</span></span>`).join('')}</div><div class="bars-h" style="margin-top:14px">${[['Instagram',61],['Google',18],['WhatsApp',11],['Direct',10]].map(([n,p],i)=>`<div class="r"><span>${n}</span><div class="tr"><i style="width:${p}%;background:${COL[i]}"></i></div><b>${p}%</b></div>`).join('')}</div></div></div>
+ <div class="box" style="margin-top:16px"><div class="bh"><h3>Visitor log</h3><div class="seg" id="vf"><button class="on" data-f="">All</button><button data-f="Left at checkout">Left at checkout</button><button data-f="Enquiry">Enquiries</button><button data-f="Browsing">Browsing</button></div></div><div id="vl"></div>
+ <p class="note" style="margin-top:10px">Anonymous visitors show only city, device and pages. A name and number appear once someone enquires or starts checkout, so you can contact them.</p></div>`},
+ js:()=>{const r=f=>{$('#vl').innerHTML=`<div class="tw" style="box-shadow:none"><table><thead><tr><th>When</th><th>Visitor</th><th>City · device</th><th>Came from</th><th>Pages viewed</th><th>Time on site</th><th>Stage</th><th>Contact</th></tr></thead><tbody>${VIS.filter(v=>!f||v.stage===f).slice(0,30).map(v=>`<tr><td>${ago(v.t)}${v.real?'<span class="new">YOU</span>':''}</td><td>${v.name?`<div class="who">${av(v.name)}<div><b>${v.name}</b><small>${v.phone}</small></div></div>`:'<span class="note">Anonymous visitor</span>'}</td><td>${v.city} · ${v.dev}</td><td>${v.src}</td><td style="white-space:normal;min-width:200px">${v.pages.join(' → ')}</td><td>${v.dur?Math.floor(v.dur/60)+'m '+v.dur%60+'s':'—'}</td><td><span class="pill ${v.stage==='Left at checkout'?'p-hold':v.stage==='Enquiry'?'p-blue':'p-grey'}">${v.stage}</span></td><td>${v.phone?`<div class="ia"><a class="ib" href="${wa(v.phone,`Hi ${v.name.split(' ')[0]}! This is Nomadics Trips. Need help booking your trip?`)}" target="_blank">💬</a><a class="ib" href="tel:${v.phone}">📞</a></div>`:'<span class="note">—</span>'}</td></tr>`).join('')}</tbody></table></div>`};r('');
+  $('#vf').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#vf button').forEach(x=>x.classList.toggle('on',x===b));r(b.dataset.f)}}};
+V.cust={t:'Customers',h:()=>{const m={};BOOK.forEach(b=>{const c=m[b.phone]||(m[b.phone]={name:b.name,phone:b.phone,email:b.email,trips:0,spend:0,last:b.tripN});c.trips++;c.spend+=b.paid});const L=Object.values(m).sort((a,b)=>b.spend-a.spend);
+ return `<div class="tools"><input placeholder="Search customers" style="flex:1;min-width:200px"><button class="btn b-ghost" data-toast="Customers.csv exported">⬇ Export</button><button class="btn b-wa" data-toast="Broadcast drafted for ${L.length} customers">💬 WhatsApp broadcast</button></div><div class="tw"><table><thead><tr><th>Customer</th><th>Email</th><th>Trips</th><th>Total spent</th><th>Last trip</th><th></th></tr></thead><tbody>${L.map(c=>`<tr><td><div class="who">${av(c.name)}<div><b>${c.name}</b><small>${c.phone}</small></div></div></td><td>${c.email}</td><td>${c.trips}</td><td><b>${inr(c.spend)}</b></td><td>${c.last}</td><td><div class="ia"><a class="ib" href="${wa(c.phone,'Hi '+c.name.split(' ')[0]+'! New Nomadics trips are out.')}" target="_blank">💬</a></div></td></tr>`).join('')}</tbody></table></div>`}};
+V.rev={t:'Reviews',h:()=>`<div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi hero"><small>GOOGLE RATING</small><b>★ —</b><div class="dl" style="color:var(--sun)">connect Google Business</div></div><div class="kpi"><small>ON WEBSITE</small><b>3</b></div><div class="kpi"><small>REQUESTS SENT</small><b>0</b></div></div>
+ <div class="box" style="margin-top:16px"><div class="bh"><h3>Reviews shown on the website</h3><button class="btn b-pri" data-toast="Review request sent to last trip's travellers">Ask last trip for reviews</button></div>${['Going solo with Nomadics turned out to be one of the best decisions I\'ve ever made…','Amazing trip with Nomadics! Everything was well managed and hassle-free…','My first experience as a traveller and not an organiser. Harman, our trip captain…'].map(q=>`<div class="dep" style="grid-template-columns:1fr auto"><div><b style="color:var(--sun)">★★★★★</b><div>${q}</div><div class="note">Google review</div></div><button class="sw on" onclick="this.classList.toggle('on')" aria-label="Show on website"></button></div>`).join('')}</div>`};
+V.coup={t:'Coupons & offers',h:()=>`<div class="tools"><button class="btn b-pri" id="nc">+ New coupon</button></div><div class="tw"><table><thead><tr><th>Code</th><th>Discount</th><th>Used</th><th>Active</th></tr></thead><tbody>${COUP.map(c=>`<tr><td><b>${c.c}</b></td><td>${c.d}</td><td>${c.u}</td><td><button class="sw ${c.on?'on':''}" onclick="this.classList.toggle('on')"></button></td></tr>`).join('')}</tbody></table></div>`,
+ js:()=>$('#nc').onclick=()=>openD(`<div class="dh"><h3>New coupon</h3><button class="ib" data-close>✕</button></div><div class="db"><div class="g2"><div class="fld"><label>Code</label><input value="NEWYEAR500"></div><div class="fld"><label>Type</label><select><option>₹ off per person</option><option>% off</option></select></div><div class="fld"><label>Value</label><input value="500"></div><div class="fld"><label>Valid till</label><input type="date"></div><div class="fld"><label>Trips</label><select><option>All trips</option>${live.map(t=>`<option>${t.n}</option>`).join('')}</select></div><div class="fld"><label>Max uses</label><input value="50"></div></div><button class="btn b-pri" data-toast="Coupon created">Create coupon</button></div>`)};
+V.rep={t:'Reports',h:()=>`<div class="row3" style="margin-top:0">${[['📄','Sales report','Monthly sales, by trip and by method'],['🧾','GST report','Invoices and tax for your CA'],['🚌','Departure manifests','Traveller lists per Friday'],['💳','Settlements','Payouts to your bank account'],['👀','Website traffic','Visitors, sources and conversion'],['👥','Customer list','Everyone who has travelled with you']].map(([i,n,d])=>`<div class="box"><span style="font-size:28px">${i}</span><h3 class="d" style="margin-top:8px">${n}</h3><p class="note">${d}</p><div class="acts" style="margin-top:12px"><button class="btn b-ghost" data-toast="${n} · Excel downloaded">Excel</button><button class="btn b-ghost" data-toast="${n} · PDF downloaded">PDF</button></div></div>`).join('')}</div>`};
+V.set={t:'Settings',h:()=>`<div class="set"><div class="box" style="display:grid;gap:12px"><h3 class="d">Business</h3><div class="fld"><label>Business name</label><input value="Nomadics Trips"></div><div class="g2"><div class="fld"><label>Phone</label><input value="+91 92114 80610"></div><div class="fld"><label>Second phone</label><input value="+91 87501 45038"></div></div><div class="fld"><label>Email</label><input value="nomadicstrips@gmail.com"></div><div class="fld"><label>GSTIN</label><input placeholder="to add"></div><div class="fld"><label>Bank account for payouts</label><input value="HDFC ••••4821 (sample)"></div></div>
+ <div style="display:grid;gap:16px;align-content:start"><div class="box"><h3 class="d">Team</h3>${[['Nomadics Team','Owner'],['Harman','Trip captain'],['Ops desk','Bookings only']].map(([n,r])=>`<div class="dep" style="grid-template-columns:auto 1fr auto">${av(n)}<div><b>${n}</b><div class="note">${r}</div></div><button class="btn b-ghost">Edit</button></div>`).join('')}<button class="btn b-ghost" data-toast="Invite sent">+ Invite member</button></div>
+ <div class="box"><h3 class="d">Alerts</h3>${['WhatsApp me for every new booking','Email me a daily sales summary','Alert when someone leaves at checkout','Remind travellers about balance 3 days before'].map((x,i)=>`<div class="dep" style="grid-template-columns:1fr auto"><span>${x}</span><button class="sw ${i!==1?'on':''}" onclick="this.classList.toggle('on')"></button></div>`).join('')}</div></div></div>`};
+go((location.hash||'#dash').slice(1) in V?(location.hash||'#dash').slice(1):'dash');
+</script>
+</body>
+</html>

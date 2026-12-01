@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure checkout · Nomadics Trips</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="checkout">
+<main>
+<section class="co-top"><div class="wrap">
+ <div class="crumbs"><a href="trips.html">Trips</a> / <a id="backTrip" href="#">Trip</a> / Checkout</div>
+ <h1 class="d" style="font-size:clamp(38px,5vw,64px)">Secure <span class="i" style="color:var(--sun)">checkout</span></h1>
+ <div class="co-steps" id="cs"><span class="on" data-c="1"><b>1</b>Travellers</span><i></i><span data-c="2"><b>2</b>Payment</span><i></i><span data-c="3"><b>3</b>Confirmed</span></div>
+</div></section>
+
+<div class="wrap colay">
+ <div>
+  <!-- STEP 1 -->
+  <div data-co="1">
+   <div class="panel"><h3>Lead traveller</h3><p class="sub">We'll send your trip details, receipt and group chat link here.</p>
+    <div class="f2"><div class="fi"><label for="n1">Full name *</label><input id="n1" autocomplete="name" placeholder="As on your ID"></div><div class="fi"><label for="p1">WhatsApp number *</label><input id="p1" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></div>
+    <div class="fi"><label for="e1">Email *</label><input id="e1" type="email" autocomplete="email" placeholder="For your receipt"></div><div class="fi"><label for="g1">Gender</label><select id="g1"><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div>
+    <div class="fi"><label for="pk">Pickup point</label><select id="pk"><option>Delhi</option><option>Chandigarh</option></select></div><div class="fi"><label for="ag">Age</label><input id="ag" inputmode="numeric" placeholder="18+"></div></div>
+    <div id="others"></div>
+   </div>
+   <div class="panel"><h3>Emergency contact</h3><p class="sub">Only used if something goes wrong on the trip.</p>
+    <div class="f2"><div class="fi"><label for="en">Name</label><input id="en"></div><div class="fi"><label for="ep">Phone</label><input id="ep" inputmode="tel"></div></div></div>
+   <p class="err" id="e1x">Please add the lead traveller's name, a 10-digit WhatsApp number and an email.</p>
+   <button class="btn b-ink" id="toPay" style="width:100%;justify-content:center">Continue to payment →</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div data-co="2" hidden>
+   <div class="panel"><h3>How much do you want to pay now?</h3><p class="sub">Hold your seats now and pay the balance before Friday, or pay it all at once.</p>
+    <div class="amt"><label><input type="radio" name="amt" value="hold" checked><span class="tg">MOST POPULAR</span><small>Hold seats</small><b id="aHold"></b><small id="aHoldS"></small></label>
+    <label><input type="radio" name="amt" value="full"><small>Pay in full</small><b id="aFull"></b><small>Nothing to pay later</small></label></div></div>
+
+   <div class="panel"><h3>Payment method</h3><p class="sub">All payments are encrypted. Money goes straight to Nomadics Trips' account.</p>
+    <div class="pm">
+     <nav id="pmNav">
+      <button class="on" data-pm="upi">📱 UPI<small>GPay, PhonePe, Paytm</small></button>
+      <button data-pm="card">💳 Card<small>Credit / debit</small></button>
+      <button data-pm="nb">🏦 Net banking<small>All major banks</small></button>
+      <button data-pm="wal">👛 Wallets<small>Paytm, Amazon Pay</small></button>
+      <button data-pm="emi">🗓️ EMI / Pay later<small>Simpl, LazyPay</small></button>
+     </nav>
+     <div>
+      <div class="pv" data-pv="upi"><div class="upi">
+       <div class="qr" aria-label="UPI QR code"><svg id="qrsvg" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg><span class="lg">Nt</span></div>
+       <div><b style="font:800 18px var(--disp)">Scan with any UPI app</b><div class="apps"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span></div>
+        <p class="timer">QR expires in <b id="tm">09:59</b></p>
+        <div class="fi" style="margin-top:14px"><label for="vpa">Or pay with your UPI ID</label><div style="display:flex;gap:8px"><input id="vpa" placeholder="yourname@okhdfcbank"><button class="btn b-ink" style="height:50px;padding:0 16px" type="button" id="verify">Verify</button></div></div></div></div></div>
+      <div class="pv" data-pv="card" hidden>
+       <div class="cardv"><div class="rw"><span>NOMADICS PAY</span><span id="cbrand">VISA</span></div><div class="no" id="cnoV">•••• •••• •••• ••••</div><div class="rw"><span id="cnmV">CARD HOLDER</span><span id="cexV">MM/YY</span></div></div>
+       <div class="f2"><div class="fi" style="grid-column:1/-1"><label for="cno">Card number</label><input id="cno" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+       <div class="fi"><label for="cex">Expiry</label><input id="cex" placeholder="MM/YY" maxlength="5"></div><div class="fi"><label for="cvv">CVV</label><input id="cvv" placeholder="•••" maxlength="4" inputmode="numeric"></div>
+       <div class="fi" style="grid-column:1/-1"><label for="cnm">Name on card</label><input id="cnm"></div></div>
+       <label style="display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600;font-size:14px"><input type="checkbox" checked> Save card securely for next time</label></div>
+      <div class="pv" data-pv="nb" hidden><div class="banks" id="banks"></div><div class="fi" style="margin-top:14px"><label>Other banks</label><select><option>Select your bank</option><option>Bank of Baroda</option><option>Canara Bank</option><option>IDFC First</option><option>Punjab National Bank</option><option>Yes Bank</option></select></div></div>
+      <div class="pv" data-pv="wal" hidden><div class="banks"><button class="on"><i style="background:#00baf2">P</i>Paytm</button><button><i style="background:#ff9900">a</i>Amazon Pay</button><button><i style="background:#5f259f">Pe</i>PhonePe</button><button><i style="background:#e31837">M</i>MobiKwik</button><button><i style="background:#0b5bd3">F</i>Freecharge</button><button><i style="background:#1a8ad6">J</i>JioMoney</button></div></div>
+      <div class="pv" data-pv="emi" hidden><div class="policy"><div><span>Simpl · pay in 3</span><b id="emi3"></b></div><div><span>LazyPay · pay later in 15 days</span><b>0% fee</b></div><div><span>Card EMI · 3 / 6 months</span><b>From bank</b></div></div><p style="color:var(--mute);font-size:13px;margin-top:12px">Options depend on what the payment gateway offers. <span class="sample">to confirm</span></p></div>
+     </div>
+    </div>
+    <div class="secure"><span>🔒 256-bit SSL</span><span>✔ PCI-DSS gateway</span><span>Powered by Razorpay / PhonePe PG <span class="sample">to set up</span></span></div>
+   </div>
+   <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:4px 4px 16px"><input type="checkbox" id="agree" checked style="margin-top:4px"> I agree to the trip terms and cancellation policy.</label>
+   <button class="btn b-sun" id="pay" style="width:100%;justify-content:center;height:60px;font-size:17px">Pay <span id="payAmt"></span> securely</button>
+   <button class="alt" style="width:100%;color:var(--mute);margin-top:10px" id="back1">← Back to traveller details</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div data-co="3" hidden>
+   <div class="panel"><div class="ok-ic">✓</div><h3 style="font-size:32px">Payment received. You're on the bus!</h3><p class="sub" id="okSub"></p>
+    <div class="done"><div class="pass" id="pass"></div>
+     <div class="rcpt" id="rcpt"></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn b-ink" href="#" id="dlInv">⬇ Download invoice (PDF)</a><a class="btn b-sun" id="waConf" href="#" target="_blank" rel="noopener">Join the trip on WhatsApp</a><a class="btn" style="border:1.5px solid var(--line)" href="trips.html">Browse more trips</a></div>
+   </div>
+  </div>
+ </div>
+
+ <aside class="panel osum" id="osum"></aside>
+</div>
+</main>
+<div class="proc" id="proc"><div><div class="spin"></div><b style="font:800 24px var(--disp)">Processing your payment…</b><p style="color:#a9bdd9;margin-top:8px">Don't close this window. Demo only, no money moves.</p></div></div>
+<script src="trips.js"></script>
+<script src="assets/common.js"></script>
+<script>
+const cur=T(qs('id'))||TRIPS[0],dI=Math.min(+(qs('d')||0),5),add=+(qs('s')||0),qn=Math.max(1,Math.min(10,+(qs('n')||1)));
+const D=FR[dI],per=cur.p?cur.p+add:null,total=per?per*qn:null,hold=1000*qn;let disc=0;
+$('#backTrip').href='trip.html?id='+cur.id;$('#backTrip').textContent=cur.short;
+const share=add===1800?'Double':add===800?'Triple':'Quad';
+function osum(){const due=$('input[name=amt]:checked')?.value==='full'&&total?total-disc:hold;
+ $('#osum').innerHTML=`<div class="im"><img src="img/${cur.img[0]}.jpg" alt=""><b>${cur.n}</b></div>
+ <div class="ln"><span>Departure</span><b>Fri ${D.getDate()} ${D.toLocaleDateString('en-IN',{month:'short'})} · 9 PM</b></div>
+ <div class="ln"><span>Duration</span><b>${cur.d}</b></div><div class="ln"><span>Pickup</span><b>${$('#pk')?.value||'Delhi'}</b></div>
+ <div class="ln"><span>Sharing</span><b>${share}</b></div><div class="ln"><span>Travellers</span><b>${qn}</b></div>
+ ${per?`<div class="ln"><span>${inr(per)} × ${qn}</span><b>${inr(total)}</b></div>`:''}${disc?`<div class="ln" style="color:#1f9d5c"><span>Coupon NOMAD200</span><b>−${inr(disc)}</b></div>`:''}
+ <div class="ln t"><span>Trip total</span><span>${total?inr(total-disc):'On request'}</span></div>
+ <div class="ln n"><span>Paying now</span><span>${inr(due)}</span></div>${total&&due<total?`<div class="ln" style="color:var(--mute)"><span>Balance before departure</span><span>${inr(total-disc-due)}</span></div>`:''}
+ <div class="coupon"><input id="cp" placeholder="Coupon code" aria-label="Coupon code"><button id="cpGo" type="button">Apply</button></div>
+ <p style="font-size:12.5px;color:var(--mute)">Try <b>NOMAD200</b> (demo coupon).${cur.ps?' Prices on this trip are samples.':''}</p>`;
+ $('#cpGo').onclick=()=>{if($('#cp').value.trim().toUpperCase()==='NOMAD200'&&total){disc=200*qn;toast('Coupon applied · ₹'+(200*qn)+' off');osum();amt()}else toast('That code is not valid')};
+ $('#payAmt')&&($('#payAmt').textContent=inr(due));return due}
+osum();
+/* extra travellers */
+$('#others').innerHTML=Array.from({length:qn-1},(_,i)=>`<div class="trav"><h4>Traveller ${i+2}<span class="sample">optional now</span></h4><div class="f2"><div class="fi"><label>Name</label><input></div><div class="fi"><label>Phone</label><input inputmode="tel"></div></div></div>`).join('');
+$('#pk').onchange=osum;
+function step(n){$$('[data-co]').forEach(s=>s.hidden=+s.dataset.co!==n);$$('#cs span').forEach(s=>{const k=+s.dataset.c;s.className=k===n?'on':k<n?'dn':''});scrollTo({top:0,behavior:'smooth'})}
+$('#toPay').onclick=()=>{const ok=$('#n1').value.trim().length>1&&/^[6-9]\d{9}$/.test($('#p1').value.replace(/\D/g,'').slice(-10))&&/\S+@\S+\.\S+/.test($('#e1').value);$('#e1x').style.display=ok?'none':'block';if(ok){step(2);startTimer()}};
+$('#back1').onclick=()=>step(1);
+function amt(){$('#aHold').textContent=inr(hold);$('#aHoldS').textContent=total?'Balance '+inr(total-disc-hold)+' before Friday':'Balance as per quote';$('#aFull').textContent=total?inr(total-disc):'On request';osum()}
+amt();$$('input[name=amt]').forEach(r=>r.onchange=osum);
+if(!total)$$('input[name=amt]')[1].disabled=true;
+$('#emi3').textContent=inr((total||hold)/3)+' × 3';
+/* method tabs */
+$('#pmNav').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#pmNav button').forEach(x=>x.classList.toggle('on',x===b));$$('.pv').forEach(p=>p.hidden=p.dataset.pv!==b.dataset.pm)};
+$('#banks').innerHTML=[['SBI','#2a4ea0'],['HDFC','#004c8f'],['ICICI','#b02a30'],['Axis','#97144d'],['Kotak','#ed1c24'],['PNB','#a01f2a']].map(([n,c],i)=>`<button class="${i?'':'on'}"><i style="background:${c}">${n[0]}</i>${n}</button>`).join('');
+$$('.banks').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...g.children].forEach(x=>x.classList.toggle('on',x===b))});
+$('#verify').onclick=()=>toast(/@/.test($('#vpa').value)?'UPI ID verified ✓':'Enter a UPI ID like name@bank');
+/* card preview */
+$('#cno').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,16);e.target.value=v.replace(/(.{4})/g,'$1 ').trim();$('#cnoV').textContent=(v+'•'.repeat(16-v.length)).replace(/(.{4})/g,'$1 ').trim();$('#cbrand').textContent=/^5/.test(v)?'MASTERCARD':/^6/.test(v)?'RUPAY':'VISA'};
+$('#cex').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v;$('#cexV').textContent=e.target.value||'MM/YY'};
+$('#cnm').oninput=e=>$('#cnmV').textContent=e.target.value.toUpperCase()||'CARD HOLDER';
+/* QR pattern (decorative) */
+(function(){let s='',seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#06122A"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#06122A"/>`;
+ for(let y=0;y<29;y++)for(let x=0;x<29;x++){if((x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20))continue;if(r()>.52)s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#06122A"/>`}
+ $('#qrsvg').innerHTML=s+fin(0,0)+fin(22,0)+fin(0,22)})();
+let tmr;function startTimer(){let t=599;clearInterval(tmr);tmr=setInterval(()=>{t--;$('#tm').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');if(t<=0)clearInterval(tmr)},1000)}
+/* pay */
+$('#pay').onclick=()=>{if(!$('#agree').checked){toast('Please accept the terms');return}
+ const due=osum(),method=$('#pmNav .on').childNodes[0].textContent.replace(/^\S+\s/,'').trim();
+ $('#proc').classList.add('on');
+ setTimeout(()=>{$('#proc').classList.remove('on');
+  const ref='NT-'+Math.floor(10000+Math.random()*89999),pid='pay_'+Math.random().toString(36).slice(2,12).toUpperCase(),name=$('#n1').value.trim(),from=$('#pk').value,ds=`Fri ${D.getDate()} ${D.toLocaleDateString('en-IN',{month:'short'})}`;
+  $('#okSub').textContent=`${inr(due)} paid by ${method}. A receipt is on its way to ${$('#e1').value} and WhatsApp.`;
+  $('#pass').innerHTML=`<div class="tp"><small>NOMADICS · BOARDING PASS</small><div class="rt"><div><b>${from==='Delhi'?'DEL':'CHD'}</b><em>${from}</em></div><span>🚌</span><div style="text-align:right"><b>${cur.short.slice(0,3).toUpperCase()}</b><em>${cur.short}</em></div></div></div><div class="cut"></div>
+   <div class="bt"><div><small>Traveller</small><b>${name.split(' ')[0]}${qn>1?' +'+(qn-1):''}</b></div><div><small>Departs</small><b>${ds} · 9 PM</b></div><div><small>Trip</small><b>${cur.d}</b></div><div><small>Booking</small><b>${ref}</b></div><div><small>Sharing</small><b>${share}</b></div><div><small>Seats</small><b>${qn}</b></div></div><div class="bars"></div>`;
+  $('#rcpt').innerHTML=`<b style="font:800 20px var(--disp)">Payment receipt</b>${[['Booking ID',ref],['Payment ID',pid],['Method',method],['Amount paid',inr(due)],['Trip total',total?inr(total-disc):'On request'],['Balance due',total?inr(Math.max(0,total-disc-due)):'As per quote'],['Paid to','Nomadics Trips'],['Date',new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})]].map(([a,b])=>`<div class="ln"><span>${a}</span><b>${b}</b></div>`).join('')}`;
+  const m=`Hi Nomadics! I've booked ${qn} seat(s) on ${cur.n} (${cur.d}), ${ds}, pickup ${from}. Booking ${ref}, paid ${inr(due)} (${pid}). Name: ${name}.`;
+  $('#waConf').href=wa(m);$('#dlInv').onclick=e=>{e.preventDefault();toast('Invoice PDF would download here')};
+  STORE.push('nt_bookings',{ref,pid,t:Date.now(),name,phone:$('#p1').value,email:$('#e1').value,trip:cur.id,tripN:cur.n,dep:ds,from,share,qn,paid:due,total:total?total-disc:null,method,status:due>=(total||Infinity)?'Paid in full':'Seat held'});
+  step(3);toast('Payment successful');},2200)};
+</script>
+</body>
+</html>
